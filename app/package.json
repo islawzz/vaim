@@ -1,0 +1,83 @@
+{
+  "name": "vaim",
+  "productName": "Vaim",
+  "version": "1.0.0",
+  "description": "Vaim — VALORANT aim trainer with real maps, recoil and movement accuracy",
+  "main": "main.js",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "prestart": "node ../scripts/build-scenarios.mjs",
+    "start": "electron .",
+    "prebuild": "node ../scripts/build-scenarios.mjs",
+    "build": "electron-builder --win portable nsis",
+    "check": "node ../scripts/build-scenarios.mjs --check"
+  },
+  "build": {
+    "appId": "vn.trchicuong.vaim",
+    "productName": "Vaim",
+    "directories": {
+      "output": "dist"
+    },
+    "extraMetadata": {
+      "main": "worker-test-main.cjs"
+    },
+    "files": [
+      "*.js",
+      "*.cjs",
+      "*.mjs",
+      "*.css",
+      "training-set.json",
+      "package.json",
+      "studio/**/*",
+      "i18n/**/*",
+      "build/icon.ico",
+      "!worker-trace-main.cjs",
+      "!*.bak*",
+      "!**/*.bak*"
+    ],
+    "extraResources": [
+      {
+        "from": "../base",
+        "to": "base"
+      },
+      {
+        "from": "../site_meta.json",
+        "to": "site_meta.json"
+      },
+      {
+        "from": "site",
+        "to": "site",
+        "filter": [
+          "**/*",
+          "!**/source.json"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "Vaim.exe"
+    },
+    "nsis": {
+      "artifactName": "Vaim-Setup.exe",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "include": "build/installer.nsh",
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Vaim",
+      "deleteAppDataOnUninstall": false
+    }
+  },
+  "devDependencies": {
+    "electron": "^44.9.2",
+    "electron-builder": "^26.15.3"
+  }
+}
