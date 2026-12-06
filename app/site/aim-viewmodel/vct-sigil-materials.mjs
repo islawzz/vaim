@@ -5,7 +5,16 @@ import {
 } from '/studio/vendor/three.module.js';
 
 export function isSigilSkin(id) {
-  return /^vct-2026-sigil-(standard|purple-red|pacific|americas|green)(-mvp)?$/.test(id);
+  return /^vct-2026-sigil-(standard|purple-red|pacific|americas|green)(-mvp)?$/.test(id) ||
+    /^vct-2025-karambit-(standard|cn|pacific|americas|emea)(-mvp)?$/.test(id) || /* vct-2025-karambit-v1 */
+    /^naru-kami(-purple|-white|-black)?$/.test(id) || /* naru-kami-v1 */
+    /^prime-kunai(-orange|-cyan|-yellow)?$/.test(id) || /* prime-kunai-v1 */
+    /^phaseguard-splitter(-blue|-black|-gold)?$/.test(id); /* phaseguard-splitter-v1 */
+}
+
+// Shared .bin, equip, and motion packs for each knife on this path.
+export function sigilFamily(id) {
+  return String(id).startsWith('vct-2025-karambit-') ? 'vct-2025-karambit' : /^naru-kami/.test(String(id)) ? 'naru-kami' : /^prime-kunai/.test(String(id)) ? 'prime-kunai' : /^phaseguard-splitter/.test(String(id)) ? 'phaseguard-splitter' : 'vct-2026-sigil';
 }
 
 // The supplied Radiance exports are RLE-encoded, top-down, equirectangular RGBE images.

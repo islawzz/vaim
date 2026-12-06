@@ -1,0 +1,86 @@
+{
+  "upstream": {
+    "remote": "upstream",
+    "url": "https://github.com/unkwsr/open-aim.git",
+    "branch": "main"
+  },
+  "vaim": {
+    "name": "Vaim",
+    "upperName": "VAIM",
+    "packageName": "vaim",
+    "appId": "vn.trchicuong.vaim",
+    "repo": "trchicuong/vaim",
+    "discordInvite": "https://discord.gg/DGK4tCvVWy",
+    "userDataDir": "Vaim",
+    "backupsDir": "Vaim-Backups",
+    "defaultLang": "vi",
+    "installerName": "Vaim-Setup.exe",
+    "portableName": "Vaim.exe",
+    "exeName": "vaim.exe",
+    "footerText": "Vaim · Local training"
+  },
+  "protectedPaths": [
+    "README.md",
+    "LICENSE",
+    "docs/",
+    ".gitignore",
+    ".gitattributes",
+    ".editorconfig",
+    "app/build/icon.ico",
+    "app/build/icon.png",
+    "app/build/installer.nsh",
+    "app/brand-name.js",
+    "app/language.js",
+    "app/i18n/vi.json",
+    "app/site/local/vaim-logo.png",
+    "app/site/favicon.ico",
+    "app/site/favicon-aim.ico",
+    "app/site/favicon-aim-16.png",
+    "app/site/favicon-aim-32.png",
+    "app/site/icon-aim-192.png",
+    "app/site/icon-aim-512.png",
+    "app/site/site-aim.webmanifest",
+    "base/site-aim.webmanifest",
+    "base/favicon.ico",
+    "base/favicon-aim.ico",
+    "base/favicon-aim-16.png",
+    "base/favicon-aim-32.png",
+    "base/icon-aim-192.png",
+    "base/icon-aim-512.png",
+    "scripts/upstream-sync.config.json",
+    "scripts/upstream-sync.state.json",
+    "scripts/sync-upstream.mjs",
+    "scripts/apply-vaim-overlay.mjs",
+    "scripts/verify-vaim.mjs"
+  ],
+  "scopes": {
+    "assets": [
+      "app/site/",
+      "base/",
+      "site_meta.json"
+    ],
+    "scenarios": [
+      "scenarios/"
+    ],
+    "studio": [
+      "app/studio/"
+    ],
+    "i18n": [
+      "app/i18n/runtime.js",
+      "app/i18n/ko.json",
+      "app/i18n/ja.json",
+      "app/i18n/zh.json"
+    ],
+    "app": [
+      "app/package.json",
+      "app/*.js",
+      "app/*.cjs",
+      "app/*.css"
+    ],
+    "scripts": [
+      "scripts/build-scenarios.mjs",
+      "scripts/test-release-updates.cjs",
+      "scripts/test-valorant-import.cjs"
+    ]
+  }
+}

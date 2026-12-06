@@ -2,7 +2,7 @@ export const DESKTOP_WELCOME_KEY = 'al-welcome-snoozed-at-v1';
 
 // The captured upstream UI treats a recent timestamp as dismissal of its
 // desktop-download welcome dialog. Refresh it before the app mounts because
-// Vaim web mode does not ship that separate download client.
+// open-aim is browser-only and does not ship that desktop client.
 export function suppressDesktopWelcome(storage, now = Date.now()) {
   try {
     storage.setItem(DESKTOP_WELCOME_KEY, String(now));
@@ -13,7 +13,7 @@ export function suppressDesktopWelcome(storage, now = Date.now()) {
 }
 
 // The captured upstream client can open its own changelog on first visit. It
-// advertises the original site's services and also covers the Vaim controls, so close
+// advertises the original site's services and also covers the open-aim controls, so close
 // that one upstream-only dialog whenever Vue recreates it.
 export function suppressOriginalUi(documentRef = document) {
   const close = () => {

@@ -1,7 +1,11 @@
-// Exit button (exit-button-v2): "Exit" at the right end of the lobby's top bar, closes the app.
-// The frameless desktop window uses this top-bar control alongside Alt+F4 and the taskbar.
-// Styled like Favorites / Creator / Sens tools (.es-bar-btn; up to 2400 px wide the label hides like theirs).
-// Click Exit -> "Exit Vaim?" confirmation under it: Exit (or Enter) quits, Cancel / Esc / clicking outside closes it.
+// Exit button (exit-button-v2, 18 Nov 2026): "Exit" at the right end of the lobby's top bar, closes the app.
+// From open-aim PR 11 by s-bawaskar (https://github.com/unkwsr/open-aim/pull/11): the window has no frame or menu,
+// so the only ways out were Alt+F4 or the taskbar. Changes here:
+//  - v1 added a confirm step (one click on the X quit at once, and it sat above every lobby panel);
+//  - v2 (user screenshot: the bare X floated at the window edge, over the page's scroll bar column, and didn't look
+//    like the rest of the bar): it is now a normal top-bar item after the Sens box, power icon + "Exit", in the same
+//    style as Favorites / Creator / Sens tools (.es-bar-btn; up to 2400 px wide the label hides like theirs).
+// Click Exit -> "Exit Vaim?" under it: Exit (or Enter) quits, Cancel / Esc / a click elsewhere closes it.
 // Hidden during a round (body.al-training-active). main.js handles "aim:app:quit" (only from the game window).
 (() => {
   if (window.__aimExitButton || !window.__aimDesktop?.quit) return;

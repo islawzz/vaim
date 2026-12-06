@@ -13,13 +13,8 @@
     try { const s = JSON.parse(localStorage.getItem("al-keybinds-v1") ?? "null"); if (s && Array.isArray(s.adsZoom2)) return s.adsZoom2.some((k) => k !== null); } catch {}
     return Array.isArray(window.__aimKeybinds?.adsZoom2) && window.__aimKeybinds.adsZoom2.some((k) => k !== null);
   };
-  // Scope mode from the game's own row: the active option's text (English or translated).
-  const toggleMode = (anchor) => {
-    const active = anchor.querySelector(".is-active, [aria-checked=true]")?.textContent?.trim() ?? "toggle";
-    const tr = (s) => (window.__aimLang?.t ? window.__aimLang.t(s) : s);
-    const holdWords = new Set(["hold", "hold to scope", String(tr("Hold") || "").trim().toLowerCase(), String(tr("Hold to scope") || "").trim().toLowerCase()]);
-    return !/hold/i.test(active) && !holdWords.has(active.toLowerCase());
-  };
+  // Scope mode from the game's own row: the active option's text.
+  const toggleMode = (anchor) => !/hold/i.test(anchor.querySelector(".is-active, [aria-checked=true]")?.textContent ?? "toggle");
 
   function sync() {
     for (const anchor of document.querySelectorAll('[data-setting="adsMode"]')) {

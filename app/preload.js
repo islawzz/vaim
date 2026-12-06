@@ -4,9 +4,9 @@
 // out of fullscreen.
 const { contextBridge, ipcRenderer, webFrame } = require("electron");
 
-// new-player-defaults-v1: a brand-new player (nothing saved yet for the game's address)
+// new-player-defaults-v1 (14 Nov 2026): a brand-new player (nothing saved yet for the game's address)
 // starts with Kuronami melee, Champions 2021 Vandal, Recon Phantom and every pre-aim aid off. Runs before
-// any page script; existing player saves are left untouched.
+// any page script; a player with saved data (e.g. updating from 1.3.0) is left exactly as they were.
 try {
   if (/^https?:$/.test(location.protocol) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
       && localStorage.length === 0) {
@@ -14,7 +14,7 @@ try {
     localStorage.setItem("al-aim-aids-v1", JSON.stringify({ easy: aidsOff, other: aidsOff }));
     localStorage.setItem("al-preaim-assist-v1", JSON.stringify({ line: false, easyLine: false, spots: false }));
   }
-  // skin-defaults-v1: once per player, new and existing saves: Kuronami melee,
+  // skin-defaults-v1 (14 Nov 2026): once per player, new AND updating (e.g. from 1.3.0): Kuronami melee,
   // Champions 2021 Vandal, Recon Phantom (red), Arcane Sheriff. The flag stops it running again, so a skin the
   // player picks afterwards stays.
   if (/^https?:$/.test(location.protocol) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
@@ -30,7 +30,7 @@ try {
 const shellInfo = ipcRenderer.sendSync("aim:shell:info");
 
 contextBridge.exposeInMainWorld("__aimDesktop", {
-  // In-app updater (release-updates.js) and VALORANT settings import (valorant-import-ipc.js).
+  // From release 1.3.0: in-app updater (release-updates.js) and VALORANT settings import (valorant-import-ipc.js).
   updates: {
     state: () => ipcRenderer.invoke("aim:updates:state"),
     check: () => ipcRenderer.invoke("aim:updates:check"),
@@ -84,33 +84,37 @@ contextBridge.exposeInMainWorld("__aimDesktop", {
     read: () => ipcRenderer.invoke("aim:hitsound:read"),
   },
   ...(shellInfo.workshopEnabled ? {
-    workshop: {
-      login: () => ipcRenderer.invoke("aim:workshop:login"),
-      status: () => ipcRenderer.invoke("aim:workshop:status"),
-      logout: () => ipcRenderer.invoke("aim:workshop:logout"),
-      avatar: () => ipcRenderer.invoke("aim:workshop:avatar"),
-      like: (code, on) => ipcRenderer.invoke("aim:workshop:like", code, on),
-      likeState: (code) => ipcRenderer.invoke("aim:workshop:likeState", code),
-      scores: (code) => ipcRenderer.invoke("aim:workshop:scores", code),
-      refresh: () => ipcRenderer.invoke("aim:workshop:refresh"),
-      submitScore: (code, round) => ipcRenderer.invoke("aim:workshop:submitScore", code, round),
-      setCover: (code, image, type) => ipcRenderer.invoke("aim:workshop:cover", code, image, type),
-      publish: (code) => ipcRenderer.invoke("aim:workshop:publish", code),
-      own: (code, action, value) => ipcRenderer.invoke("aim:workshop:own", code, action, value ?? null),
-      pending: () => ipcRenderer.invoke("aim:workshop:pending"),
-      moderate: (code, action) => ipcRenderer.invoke("aim:workshop:moderate", code, action),
-      published: () => ipcRenderer.invoke("aim:workshop:published"),
-      settings: () => ipcRenderer.invoke("aim:workshop:settings"),
-      setSettings: (value) => ipcRenderer.invoke("aim:workshop:setSettings", value),
-      banned: () => ipcRenderer.invoke("aim:workshop:banned"),
-      unban: (accountId) => ipcRenderer.invoke("aim:workshop:unban", accountId),
-      preview: (code) => ipcRenderer.invoke("aim:workshop:preview", code),
-      onAuth: (callback) => {
-        const listener = (_event, result) => callback(result);
-        ipcRenderer.on("aim:workshop:auth", listener);
-        return () => ipcRenderer.removeListener("aim:workshop:auth", listener);
-      },
+  workshop: {
+    login: () => ipcRenderer.invoke("aim:workshop:login"),
+    status: () => ipcRenderer.invoke("aim:workshop:status"),
+    logout: () => ipcRenderer.invoke("aim:workshop:logout"),
+    avatar: () => ipcRenderer.invoke("aim:workshop:avatar"),
+    like: (code, on) => ipcRenderer.invoke("aim:workshop:like", code, on),
+    likeState: (code) => ipcRenderer.invoke("aim:workshop:likeState", code),
+    scores: (code) => ipcRenderer.invoke("aim:workshop:scores", code),
+    refresh: () => ipcRenderer.invoke("aim:workshop:refresh"),
+    submitScore: (code, round) => ipcRenderer.invoke("aim:workshop:submitScore", code, round),
+    setCover: (code, image, type) => ipcRenderer.invoke("aim:workshop:cover", code, image, type),
+    publish: (code, form) => ipcRenderer.invoke("aim:workshop:publish", code, form ?? null),
+    own: (code, action, value) => ipcRenderer.invoke("aim:workshop:own", code, action, value ?? null),
+    pending: () => ipcRenderer.invoke("aim:workshop:pending"),
+    moderate: (code, action) => ipcRenderer.invoke("aim:workshop:moderate", code, action),
+    published: () => ipcRenderer.invoke("aim:workshop:published"),
+    settings: () => ipcRenderer.invoke("aim:workshop:settings"),
+    setSettings: (value) => ipcRenderer.invoke("aim:workshop:setSettings", value),
+    banned: () => ipcRenderer.invoke("aim:workshop:banned"),
+    unban: (accountId) => ipcRenderer.invoke("aim:workshop:unban", accountId),
+    preview: (code) => ipcRenderer.invoke("aim:workshop:preview", code),
+    download: (code, on) => ipcRenderer.invoke("aim:workshop:download", code, on), // workshop-download-v1
+    sharePlaylist: (pl) => ipcRenderer.invoke("aim:playlist:share", pl), // playlist-share-v1
+    getPlaylist: (code) => ipcRenderer.invoke("aim:playlist:get", code),
+    downloads: () => ipcRenderer.invoke("aim:workshop:downloads"),
+    onAuth: (callback) => {
+      const listener = (_event, result) => callback(result);
+      ipcRenderer.on("aim:workshop:auth", listener);
+      return () => ipcRenderer.removeListener("aim:workshop:auth", listener);
     },
+  },
   } : {}),
   // Desktop frame settings (window.aimDesktop below); see main.js.
   setVsync: (on) => ipcRenderer.send("aim:shell:vsync", on === true),
@@ -144,6 +148,7 @@ webFrame.executeJavaScript(`(() => {
     version: info.version,
     vsync: info.vsync,
     vsyncSaved: info.vsyncSaved,
+    installed: info.installed === true,
     displays: info.displays,
     setVsync(on) { this.vsyncSaved = on === true; window.__aimDesktop.setVsync(on === true); },
     restart() { window.__aimDesktop.restart(); },

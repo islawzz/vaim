@@ -14,7 +14,7 @@ function release(tag = 'v1.2.0') {
 function fixture(t, overrides = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'aim-update-test-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
-  const target = path.join(root, 'Vaim installed'); fs.mkdirSync(target);
+  const target = path.join(root, 'Aim Trainer installed'); fs.mkdirSync(target);
   fs.writeFileSync(path.join(target, 'Vaim.exe'), 'old app');
   const data = path.join(root, 'profile'); fs.mkdirSync(data);
   fs.writeFileSync(path.join(data, 'settings.json'), 'keep these settings');
@@ -133,15 +133,19 @@ test('a locked failed download does not leave the UI stuck or start the installe
   const state = await f.updater.install();
   assert.equal(state.status, 'available'); assert.match(state.error, /verification failed/); assert(!f.launched);
 });
+// Vaim rename (14 Nov 2026): either installer name is accepted, Vaim-Setup.exe preferred;
+// a folder with vaim.exe or Vaim.exe counts as an existing install.
 test('Vaim installer and install folder names', t => {
-  const named = (names, tag = 'v1.1.0') => {
+  const named = (names, tag = 'v1.4.0') => {
     const r = release(tag); const base = r.assets[0];
     r.assets = names.map(name => ({ ...base, name, browser_download_url: base.browser_download_url.replace('Vaim-Setup.exe', name) }));
     return r;
   };
-  assert.match(parseRelease(named(['Vaim-Setup.exe']), '1.0.0').url, /Vaim-Setup\.exe$/);
-  assert.throws(() => parseRelease(named(['Other-Setup.exe']), '1.0.0'), /no verified Windows installer/);
-  assert.equal(parseRelease(named(['Vaim-Setup.exe'], 'v1.0.0'), '1.1.0'), null, 'an older release is never offered');
+  assert.match(parseRelease(named(['Vaim-Setup.exe']), '1.3.0').url, /Vaim-Setup\.exe$/);
+  assert.match(parseRelease(named(['Vaim-Setup.exe']), '1.3.0').url, /Vaim-Setup\.exe$/);
+  assert.match(parseRelease(named(['Vaim-Setup.exe', 'Vaim-Setup.exe']), '1.3.0').url, /Vaim-Setup\.exe$/);
+  assert.throws(() => parseRelease(named(['Other-Setup.exe']), '1.3.0'), /no verified Windows installer/);
+  assert.equal(parseRelease(named(['Vaim-Setup.exe'], 'v1.3.0'), '1.4.0'), null, 'an older release is never offered');
   const f = fixture(t);
   fs.rmSync(path.join(f.target, 'Vaim.exe')); fs.writeFileSync(path.join(f.target, 'vaim.exe'), 'new app');
   assert.equal(f.updater.selectDirectory(f.target).directory, f.target);

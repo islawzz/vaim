@@ -5,12 +5,7 @@
   <meta name="google" content="notranslate">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0F1428">
-  <title>Vaim</title>
-  <link rel="icon" href="/favicon-aim.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-aim-32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-aim-16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-aim.png">
-  <link rel="manifest" href="/site-aim.webmanifest">
+  <title>open-aim</title>
   <script defer src="/_assets/r20261021-1/js/dom-work.js"></script>
   <script type="module" crossorigin src="/i18n/runtime.r20261021-1.mjs"></script>
   <script defer src="/_assets/r20261021-1/js/account.js"></script>

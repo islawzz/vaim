@@ -7,7 +7,7 @@
   if (window.__aimLobbyBar) return;
   window.__aimLobbyBar = true;
 
-  const SHORT_LABELS = { favorites: "Favorites", "open-studio": "Creator", "open-studio-guide": "Manual" };
+  const SHORT_LABELS = { favorites: "Favorites", "open-studio-guide": "Manual" };
   const GAUGE_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18a9 9 0 1 1 16 0"/><path d="M12 14l4-5"/></svg>';
 
   const SENS_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg>';
@@ -23,10 +23,8 @@
 
   const PLAY_ICON = '<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg>';
 
-  // ---- Account & Discord community ----
-  const DISCORD_INVITE = "https://discord.gg/DGK4tCvVWy";
+  // ---- Discord account (the same Community Workshop sign-in Publish uses) ----
   const DISCORD_LOGO = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M19.3 5.6A16.6 16.6 0 0 0 15.2 4.3l-.5 1a15.4 15.4 0 0 0-5.4 0l-.5-1A16.6 16.6 0 0 0 4.7 5.6C2.1 9.5 1.4 13.3 1.8 17a16.8 16.8 0 0 0 5 2.6l1.1-1.7c-.6-.2-1.2-.5-1.8-.9l.4-.3a11.9 11.9 0 0 0 11 0l.4.3c-.6.4-1.2.7-1.8.9l1.1 1.7a16.8 16.8 0 0 0 5-2.6c.5-4.3-.7-8.1-2.9-11.4ZM8.7 14.8c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>';
-  const USER_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>';
   const workshopApi = window.__aimDesktop?.workshop;
   let account = { user: null, offline: false };
   let avatarData = null;
@@ -40,8 +38,8 @@
       const button = document.createElement("button");
       button.type = "button";
       button.className = "es-bar-btn es-account-signin";
-      button.title = "Sign in: your name is shown on drills you publish";
-      button.innerHTML = USER_ICON;
+      button.title = "Sign in with Discord: your name is shown on drills you publish";
+      button.innerHTML = DISCORD_LOGO;
       const labelSpan = document.createElement("span");
       labelSpan.textContent = signinWaiting ? "Waiting…" : "Sign in";
       button.appendChild(labelSpan);
@@ -174,8 +172,8 @@
     if (!document.querySelector(".hall-bottombar") || document.querySelector(".es-discord-dock")) return;
     const link = document.createElement("a");
     link.className = "es-discord-panel";
-    // Vaim Discord community server invite.
-    link.href = DISCORD_INVITE;
+    // discord-server-v1 (14 Nov 2026): the Vaim Discord server (permanent invite) instead of @xwvu's profile.
+    link.href = "https://discord.gg/DGK4tCvVWy";
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.title = "Join the Vaim Discord server to report an issue or share feedback";
@@ -225,8 +223,28 @@
     bar.dataset.sig = signature;
     bar.textContent = "";
 
+    // match-lobby-v1: Sens tools and Backups sit in one named Tools menu. bar-icons-v1: Favorites and Updates are icons left of it.
+    const tools = document.createElement("div");
+    tools.className = "es-tools";
+    const toolsButton = document.createElement("button");
+    toolsButton.type = "button";
+    toolsButton.className = "es-bar-btn es-tools-btn";
+    toolsButton.setAttribute("aria-expanded", "false");
+    toolsButton.innerHTML = '<span>Tools</span><i class="es-ml-chev"></i>';
+    const toolsMenu = document.createElement("div");
+    toolsMenu.className = "es-tools-menu";
+    toolsMenu.hidden = true;
+    const showTools = (on) => { toolsMenu.hidden = !on; toolsButton.setAttribute("aria-expanded", String(on)); };
+    toolsButton.addEventListener("click", (event) => { event.stopPropagation(); showTools(toolsMenu.hidden); });
+    toolsMenu.addEventListener("click", () => showTools(false));
+    document.addEventListener("pointerdown", (event) => { if (!toolsMenu.hidden && !tools.contains(event.target)) showTools(false); }, true);
+    tools.addEventListener("keydown", (event) => { if (event.key === "Escape") { showTools(false); toolsButton.focus(); } });
+    tools.append(toolsButton, toolsMenu);
+    bar.appendChild(tools);
+
     items.forEach((item, index) => {
       const key = itemKey(item, index);
+      if (key === "open-studio") return; // lobby-create-v1: the Creator is "Create" in the map picker (match-lobby.js)
       const label = item.textContent.trim();
       const button = document.createElement("button");
       button.type = "button";
@@ -238,12 +256,11 @@
       labelSpan.textContent = SHORT_LABELS[key] || label;
       button.appendChild(labelSpan);
       button.addEventListener("click", () => {
-        // Creator opens the Studio (studio/), which replaces the site's editor.
-        if (key === "open-studio") return location.assign("/studio/");
         const liveItem = sidebarItems().find((candidate, candidateIndex) => itemKey(candidate, candidateIndex) === key);
         if (liveItem) liveItem.click();
       });
-      bar.appendChild(button);
+      if (key === "favorites") bar.insertBefore(button, tools);
+      else toolsMenu.appendChild(button);
     });
 
     // The FPS counter is set in Settings > Performance counter (Off / On / On + details).
@@ -264,7 +281,7 @@
       labelSpan.textContent = label;
       button.appendChild(labelSpan);
       button.addEventListener("click", () => window.__aimTools?.[toolMethod]());
-      bar.appendChild(button);
+      toolsMenu.appendChild(button);
     }
 
     // Check for updates (release-updates-ui.js), in the installed and portable apps.
@@ -278,19 +295,8 @@
       labelSpan.textContent = "Updates";
       button.appendChild(labelSpan);
       button.addEventListener("click", () => window.__aimReleaseUpdates?.open());
-      bar.appendChild(button);
+      bar.insertBefore(button, tools);
     }
-
-    const discordButton = document.createElement("button");
-    discordButton.type = "button";
-    discordButton.className = "es-bar-btn es-bar-discord";
-    discordButton.title = "Join the Vaim Discord community";
-    discordButton.innerHTML = DISCORD_LOGO;
-    const discordLabel = document.createElement("span");
-    discordLabel.textContent = "Discord";
-    discordButton.appendChild(discordLabel);
-    discordButton.addEventListener("click", () => window.open(DISCORD_INVITE, "_blank", "noopener,noreferrer"));
-    bar.appendChild(discordButton);
 
     bar.appendChild(accountControl());
 
