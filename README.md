@@ -2,14 +2,16 @@
 
 > Ứng dụng luyện tập ngắm bắn VALORANT offline trên bản đồ thực với độ giật súng và độ chính xác di chuyển thực tế, giao diện Tiếng Việt mặc định và trình tự tạo bài tập Studio tích hợp.
 
-[Tải cho Windows (v1.1.0)](https://github.com/trchicuong/vaim/releases/latest/download/Vaim-Setup.exe) | [Điểm mới ở v1.1.0](#điểm-mới-ở-v110) | [Discord cộng đồng](https://discord.gg/DGK4tCvVWy) | [Tự tạo bài tập](#tự-tạo-bài-tập) | [Chạy từ mã nguồn](#chạy-từ-mã-nguồn) | [Tài liệu kỹ thuật](docs/SOURCE_CODE_ANALYSIS.md)
+[Tải cho Windows (v1.1.1)](https://github.com/trchicuong/vaim/releases/latest/download/Vaim-Setup.exe) | [Điểm mới ở v1.1.1](#điểm-mới-ở-v111) | [Discord cộng đồng](https://discord.gg/DGK4tCvVWy) | [Tự tạo bài tập](#tự-tạo-bài-tập) | [Chạy từ mã nguồn](#chạy-từ-mã-nguồn) | [Tài liệu kỹ thuật](docs/SOURCE_CODE_ANALYSIS.md)
 
 ![Luyện tập đối đầu bot trên Sunset với RGX Vandal](docs/images/hero-sunset.png)
 
 ---
 
-## Điểm mới ở v1.1.0
+## Điểm mới ở v1.1.1
 
+- **Tạm dừng / tiếp tục nhanh bằng `Esc` và phím tắt `Equip last used item`:** Cho phép bấm `Esc` để tạm dừng và tiếp tục vòng đấu (kèm gợi ý nhấp chuột khóa con trỏ khi chưa có pointer lock), bổ sung phím tắt chuyển nhanh về vũ khí vừa cầm trước đó trong _Cài đặt > Điều khiển_.
+- **Chuẩn hóa luật đấu đơn Iso Ult (`Kill Contract`):** Giữ thẻ bài tập **ISO ULT — Kill Contract**, tự động vô hiệu hóa kỹ năng/mua kỹ năng đặc vụ (kèm thông báo HUD) và cân chỉnh độ khó phản xạ bot đúng chuẩn đấu đơn.
 - **Sảnh chọn trận mới (Match Lobby):** Chọn bản đồ trực quan, xem trước sơ đồ vị trí bot spawn và góc nhìn của bài tập ngay tại sảnh cùng các tùy chỉnh nhanh (thời lượng ván, chỉ tính Headshot, súng khởi đầu, tốc độ và khoảng cách tracking).
 - **Playlists (Danh sách tập):** Gom nhiều bài tập thành chuỗi khởi động chạy nối tiếp tự động (kèm đếm ngược chuyển bài, xáo trộn thứ tự và chia sẻ hoặc nhập mã playlist offline `PL1`).
 - **Bản đồ mới — Fracture (`canyon`):** Bổ sung đầy đủ các bài tập Pre-aim và giữ/retake site trên Fracture kèm hệ thống dây đu (zipline).

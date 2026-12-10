@@ -4461,5 +4461,9 @@
   "You.": "Bạn.",
   "Yu": "Yu",
   "Zoomed": "Đã zoom",
-  "蹲和移动的BOT开枪会准些，没有随机生成，路线是B大往Bs走 HP refills on every kill.": "Bot ngồi và di chuyển sẽ bắn chuẩn hơn, không sinh ngẫu nhiên, tuyến đi từ B Main vào B Site. Hồi đầy máu sau mỗi mạng hạ gục."
+  "蹲和移动的BOT开枪会准些，没有随机生成，路线是B大往Bs走 HP refills on every kill.": "Bot ngồi và di chuyển sẽ bắn chuẩn hơn, không sinh ngẫu nhiên, tuyến đi từ B Main vào B Site. Hồi đầy máu sau mỗi mạng hạ gục.",
+  "Equip last used item": "Trang bị vật phẩm vừa dùng",
+  "Switch to the weapon you used before this one.": "Chuyển nhanh về vũ khí bạn vừa cầm trước đó.",
+  "Click to capture mouse": "Nhấp chuột để khóa con trỏ",
+  "Abilities are suppressed": "Kỹ năng đang bị vô hiệu hóa"
 }

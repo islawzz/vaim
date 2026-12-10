@@ -40275,13 +40275,13 @@
       },
       {
        "kind": "shooter",
-       "difficulty": "easy",
+       "difficulty": "hard",
        "reaction": [
-        0.5,
-        0.62
+        0.34,
+        0.44
        ],
        "cadence": "weapon",
-       "aimErrorDeg": 4.5,
+       "aimErrorDeg": 2.8,
        "maxRangeM": 80,
        "engage": "stop",
        "resumeDelay": [

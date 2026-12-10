@@ -1,6 +1,6 @@
 # Tài Liệu Kiến Trúc và Phân Tích Kỹ Thuật Mã Nguồn Vaim
 
-- **Phiên bản baseline:** Vaim `v1.1.0`
+- **Phiên bản baseline:** Vaim `v1.1.1`
 - **Repository mục tiêu:** `trchicuong/vaim` (`AppId`: `vn.trchicuong.vaim`)
 - **Nguồn gốc kỹ thuật:** Kế thừa và phát triển từ mã nguồn mở [unkwsr/open-aim](https://github.com/unkwsr/open-aim) (MIT License) cùng nền tảng web lõi và ý tưởng ban đầu từ [ishoutu.cn/aim](https://ishoutu.cn/aim).
 - **Mục đích:** Tài liệu đặc tả kiến trúc kỹ thuật chuẩn dành cho lập trình viên bảo trì, kiểm thử, sửa lỗi và phát triển mở rộng hệ thống Vaim (Desktop Offline, Web Static và Community Workshop).
@@ -50,18 +50,18 @@ flowchart TD
 
 ### 1.2. Cấu Trúc Thư Mục Thực Tế
 
-| Đường dẫn | Số lượng / Quy mô | Vai trò kỹ thuật |
-| --- | --- | --- |
-| `app/` | 66 file gốc | Electron main/preload, server HTTP cục bộ, updater & delta patcher, backups, VALORANT import, toàn bộ injected JS/CSS, drill tweaks/plans và `training-set.json`. |
-| `app/build/` | 3 file (`icon.ico`, `icon.png`, `installer.nsh`) | Icon ứng dụng đa kích thước và script tùy biến NSIS Uninstaller. |
-| `app/i18n/` | 5 file (`runtime.js`, `vi.json`, `ko.json`, `ja.json`, `zh.json`) | Bộ dịch DOM/Canvas runtime và 4 gói từ điển đa ngôn ngữ. |
-| `app/site/` | Lớp asset & engine chính | Lớp overlay game: `aim-maps/`, `aim-viewmodel/`, `aim-ads/`, `aim-audio/`, `aim-occlusion/`, `aim-ui/`, `local/`, `next/`, `_assets/`, favicons và manifest. |
-| `app/studio/` | 21 file mã nguồn + `icons/` + `vendor/` | Trình tạo bài tập Studio (2D, 3D, Detailed, `boxyards.js`, `card-picture.js`, `hitbox-preview.*`, `drill.js` compiler, Three.js MIT vendor và 2 script test). |
-| `base/` | Lớp nền web game | Giao diện web nền (`aim/__self__`, `aim/studio`, `_assets/r20261021-1/`, `aim-agents/`, `aim-weapons/`, `aim-maps/`, `next/`). |
-| `scenarios/` | 119 file JSON | Các kịch bản luyện tập tích hợp sẵn; được biên dịch thành `app/training-set.json`. |
-| `scripts/` | 8 file | `build-scenarios.mjs`, bộ sync/overlay/verify (`sync-upstream.mjs`, `apply-vaim-overlay.mjs`, `verify-vaim.mjs`, `upstream-sync.*`) và unit test (`test-release-updates.cjs`, `test-valorant-import.cjs`). |
-| `docs/` | 2 file + `images/` (11 ảnh) | Tài liệu kỹ thuật hệ thống ([SOURCE_CODE_ANALYSIS.md](SOURCE_CODE_ANALYSIS.md)), quy trình đồng bộ ([UPSTREAM_SYNC.md](UPSTREAM_SYNC.md)) và bộ ảnh minh họa cho `README.md`. |
-| `site_meta.json` | 4.400 dòng | Bảng ánh xạ MIME và header mặc định (`cross-origin-resource-policy: same-origin`) cho các route của web game. |
+| Đường dẫn        | Số lượng / Quy mô                                                 | Vai trò kỹ thuật                                                                                                                                                                                           |
+| ---------------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `app/`           | 66 file gốc                                                       | Electron main/preload, server HTTP cục bộ, updater & delta patcher, backups, VALORANT import, toàn bộ injected JS/CSS, drill tweaks/plans và `training-set.json`.                                          |
+| `app/build/`     | 3 file (`icon.ico`, `icon.png`, `installer.nsh`)                  | Icon ứng dụng đa kích thước và script tùy biến NSIS Uninstaller.                                                                                                                                           |
+| `app/i18n/`      | 5 file (`runtime.js`, `vi.json`, `ko.json`, `ja.json`, `zh.json`) | Bộ dịch DOM/Canvas runtime và 4 gói từ điển đa ngôn ngữ.                                                                                                                                                   |
+| `app/site/`      | Lớp asset & engine chính                                          | Lớp overlay game: `aim-maps/`, `aim-viewmodel/`, `aim-ads/`, `aim-audio/`, `aim-occlusion/`, `aim-ui/`, `local/`, `next/`, `_assets/`, favicons và manifest.                                               |
+| `app/studio/`    | 21 file mã nguồn + `icons/` + `vendor/`                           | Trình tạo bài tập Studio (2D, 3D, Detailed, `boxyards.js`, `card-picture.js`, `hitbox-preview.*`, `drill.js` compiler, Three.js MIT vendor và 2 script test).                                              |
+| `base/`          | Lớp nền web game                                                  | Giao diện web nền (`aim/__self__`, `aim/studio`, `_assets/r20261021-1/`, `aim-agents/`, `aim-weapons/`, `aim-maps/`, `next/`).                                                                             |
+| `scenarios/`     | 119 file JSON                                                     | Các kịch bản luyện tập tích hợp sẵn; được biên dịch thành `app/training-set.json`.                                                                                                                         |
+| `scripts/`       | 8 file                                                            | `build-scenarios.mjs`, bộ sync/overlay/verify (`sync-upstream.mjs`, `apply-vaim-overlay.mjs`, `verify-vaim.mjs`, `upstream-sync.*`) và unit test (`test-release-updates.cjs`, `test-valorant-import.cjs`). |
+| `docs/`          | 2 file + `images/` (11 ảnh)                                       | Tài liệu kỹ thuật hệ thống ([SOURCE_CODE_ANALYSIS.md](SOURCE_CODE_ANALYSIS.md)), quy trình đồng bộ ([UPSTREAM_SYNC.md](UPSTREAM_SYNC.md)) và bộ ảnh minh họa cho `README.md`.                              |
+| `site_meta.json` | 4.400 dòng                                                        | Bảng ánh xạ MIME và header mặc định (`cross-origin-resource-policy: same-origin`) cho các route của web game.                                                                                              |
 
 ---
 
@@ -126,16 +126,16 @@ Server `http.createServer(handle)` chỉ chấp nhận phương thức `GET`, `H
 
 `app/preload.js` expose `window.__aimDesktop` qua `contextBridge` và `window.aimDesktop` qua `webFrame.executeJavaScript`:
 
-| Nhóm IPC Channel | Hướng | Chức năng chính | Module xử lý |
-| --- | --- | --- | --- |
-| `aim:fullscreen`, `aim:app:quit`, `aim:shell:{info,vsync,restart}` | Renderer -> Main | Bật fullscreen cửa sổ, đóng app, đọc màn hình (Hz)/trạng thái `workshopEnabled`, lưu VSync, relaunch portable/app | `app/main.js` |
-| `aim:updates:{state,check,directory,install,cancel,releases}` | Song hướng | Kiểm tra GitHub release, tải **Delta patch** (`Vaim-manifest.json` + `Vaim-pack-*.bin`) hoặc fallback trình cài đặt `Vaim-Setup.exe` kèm kiểm SHA-256 | `app/release-updates.js`, `app/patch-update.js`, `app/patch-apply.cjs` |
-| `aim:valorant:{choose,vsync}` | Song hướng | Chọn tối đa 3 file config VALORANT và đồng bộ VSync | `app/valorant-import-ipc.js` |
-| `aim:backups:{list,create,restore,export,import,open}` | Song hướng | Quản lý bản sao lưu trong `%APPDATA%\Vaim-Backups` | `app/backups.js` |
-| `aim:studio:{list,get,save,remove,record,clearRecording,runs,saveRun,renameRun,removeRun,bots,saveBot,renameBot,removeBot}` | Song hướng | CRUD drill Studio, phiên recording Copycat, thư viện Runs & Bots | `app/studio-store.js` |
-| `aim:hitsound:{pick,read}` | Song hướng | Chọn và đọc file hit sound cá nhân (`.ogg/.mp3/.wav`, tối đa 1 MB) | `app/main.js` |
-| `aim:workshop:*` & `aim:playlist:{share,get}` | Song hướng | Chỉ expose trong `window.__aimDesktop.workshop` khi `shellInfo.workshopEnabled === true` | `app/main.js`, `app/preload.js` |
-| `aim:frame-log`, `aim:preparation:error`, `aim:performance:{start,append,last,stop,profile,flush,flushed}` | Song hướng | Ghi log frame chậm, lỗi chuẩn bị map, dữ liệu profiling `.f64` / `.cpuprofile` | `app/main.js`, `preparation-error-log.cjs`, `performance-recorder.cjs` |
+| Nhóm IPC Channel                                                                                                            | Hướng            | Chức năng chính                                                                                                                                       | Module xử lý                                                           |
+| --------------------------------------------------------------------------------------------------------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `aim:fullscreen`, `aim:app:quit`, `aim:shell:{info,vsync,restart}`                                                          | Renderer -> Main | Bật fullscreen cửa sổ, đóng app, đọc màn hình (Hz)/trạng thái `workshopEnabled`, lưu VSync, relaunch portable/app                                     | `app/main.js`                                                          |
+| `aim:updates:{state,check,directory,install,cancel,releases}`                                                               | Song hướng       | Kiểm tra GitHub release, tải **Delta patch** (`Vaim-manifest.json` + `Vaim-pack-*.bin`) hoặc fallback trình cài đặt `Vaim-Setup.exe` kèm kiểm SHA-256 | `app/release-updates.js`, `app/patch-update.js`, `app/patch-apply.cjs` |
+| `aim:valorant:{choose,vsync}`                                                                                               | Song hướng       | Chọn tối đa 3 file config VALORANT và đồng bộ VSync                                                                                                   | `app/valorant-import-ipc.js`                                           |
+| `aim:backups:{list,create,restore,export,import,open}`                                                                      | Song hướng       | Quản lý bản sao lưu trong `%APPDATA%\Vaim-Backups`                                                                                                    | `app/backups.js`                                                       |
+| `aim:studio:{list,get,save,remove,record,clearRecording,runs,saveRun,renameRun,removeRun,bots,saveBot,renameBot,removeBot}` | Song hướng       | CRUD drill Studio, phiên recording Copycat, thư viện Runs & Bots                                                                                      | `app/studio-store.js`                                                  |
+| `aim:hitsound:{pick,read}`                                                                                                  | Song hướng       | Chọn và đọc file hit sound cá nhân (`.ogg/.mp3/.wav`, tối đa 1 MB)                                                                                    | `app/main.js`                                                          |
+| `aim:workshop:*` & `aim:playlist:{share,get}`                                                                               | Song hướng       | Chỉ expose trong `window.__aimDesktop.workshop` khi `shellInfo.workshopEnabled === true`                                                              | `app/main.js`, `app/preload.js`                                        |
+| `aim:frame-log`, `aim:preparation:error`, `aim:performance:{start,append,last,stop,profile,flush,flushed}`                  | Song hướng       | Ghi log frame chậm, lỗi chuẩn bị map, dữ liệu profiling `.f64` / `.cpuprofile`                                                                        | `app/main.js`, `preparation-error-log.cjs`, `performance-recorder.cjs` |
 
 ### 2.5. Lưu Trữ Dữ Liệu, Sao Lưu, Delta Updater và Nhập Cấu Hình VALORANT
 
@@ -154,19 +154,19 @@ Server `http.createServer(handle)` chỉ chấp nhận phương thức `GET`, `H
 2. **Bootstrap (`base/_assets/r20261021-1/i18n/en-runtime.mjs`):** Gắn `html[data-aim-local]`, override font Canvas 2D mặc định và khởi động chunk ứng dụng chính `/_assets/r20261021-1/next/js/index.uPZ7wDgX.js`.
 3. **Lưu ý kỹ thuật về hai bản sao bundle song song:** Hệ thống duy trì song song `app/site/next/js/` và `app/site/_assets/r20261021-1/next/js/`. Mọi bản vá thủ công hoặc tự động trên các bundle chung **bắt buộc phải áp dụng đồng bộ lên cả hai bản sao**.
 
-| Chunk (`app/site/next/js/` và `_assets/...`) | Chức năng cốt lõi |
-| --- | --- |
-| `index.uPZ7wDgX.js` | Vue 3 Core, Pinia, Vue Router, Element Plus, `VITE_APP_TITLE: "Vaim"`, mount `#app`. |
-| `BiMsX6Xn.js` | Three.js WebGL2 renderer, thông số vũ khí/giật/hồi tâm, ADS levels, hiệu ứng Máu (Blood) & hit, aspect ratio, shader viền địch (`alHlColor`), SMAA, map loader và frustum cache. |
-| `CnrSARj_.js` (+ `.models.bin`) | Simulation loop 128-tick: vật lý di chuyển, va chạm (`pawn`/`projectile`/`airWall`), hitscan & wallbang, kỹ năng 6 đặc vụ, Killjoy Lockdown, 6 loại smoke, dây đu (ropes), Waves, hành vi Hunter/Mirror và replay. |
-| `OkAdunfX.js` | Game Session Controller: kết nối simulation, 3D scene, Web Audio, HUD, warmup, timeline và tracer. Export `__workerCreateGame` và `__workerGameAudio`. |
-| `DXHU7cEs.js` | First-Person Viewmodel & Skin Renderer cho tay đặc vụ và toàn bộ dòng skin vũ khí/cận chiến, gắn animation graph ADS. |
-| `ChJ6FlD4.js` | Giao diện Sảnh chính (`TopNav`, `SensitivityField`, `DesktopMenu`, `NavRail`, `FavoritesView`, lịch và biểu đồ tiến độ). |
-| `Dc2Dm9E6.js` | Store cài đặt (`Toggle crouch`, `Refill shield`, `Next bot through walls`, `Blood`, `Auto trades`...), audio synth, keybinds, minimap, chấm điểm Pre-aim, Buy Menu và nhãn desktop (`'Vaim desktop'`). |
-| `Hwnlm6zD.js` | HUD trong trận (`KillBannerHud`, `RawInputNotice`, `AirWallHint`, `RopeHint`, `BotOrderOverlay`, `AimAidsPanel`) và phát sự kiện `aim-local-result`. |
-| `BLcEqh__.js`, `BPUvDycd.js`, `D_iGclxB.js` | Offline Favorites/Rankings (`BLcEqh__`), Catalog helpers & tính sao (`BPUvDycd`), Validator Schema v2 & dựng hình học khối (`D_iGclxB`). |
-| `DylGn4iT.js` | Module export URL logo (`/icon-aim-192.png`). |
-| `De9yqluI.js` (trong `base/`) | Cấu hình tiêu đề, mô tả, SEO/meta tags (`Vaim`, `https://vaim.invalid`) và thẻ icon/manifest HTML. |
+| Chunk (`app/site/next/js/` và `_assets/...`) | Chức năng cốt lõi                                                                                                                                                                                                  |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `index.uPZ7wDgX.js`                          | Vue 3 Core, Pinia, Vue Router, Element Plus, `VITE_APP_TITLE: "Vaim"`, mount `#app`.                                                                                                                               |
+| `BiMsX6Xn.js`                                | Three.js WebGL2 renderer, thông số vũ khí/giật/hồi tâm, ADS levels, hiệu ứng Máu (Blood) & hit, aspect ratio, shader viền địch (`alHlColor`), SMAA, map loader và frustum cache.                                   |
+| `CnrSARj_.js` (+ `.models.bin`)              | Simulation loop 128-tick: vật lý di chuyển, va chạm (`pawn`/`projectile`/`airWall`), hitscan & wallbang, kỹ năng 6 đặc vụ, Killjoy Lockdown, 6 loại smoke, dây đu (ropes), Waves, hành vi Hunter/Mirror và replay. |
+| `OkAdunfX.js`                                | Game Session Controller: kết nối simulation, 3D scene, Web Audio, HUD, warmup, timeline và tracer. Export `__workerCreateGame` và `__workerGameAudio`.                                                             |
+| `DXHU7cEs.js`                                | First-Person Viewmodel & Skin Renderer cho tay đặc vụ và toàn bộ dòng skin vũ khí/cận chiến, gắn animation graph ADS.                                                                                              |
+| `ChJ6FlD4.js`                                | Giao diện Sảnh chính (`TopNav`, `SensitivityField`, `DesktopMenu`, `NavRail`, `FavoritesView`, lịch và biểu đồ tiến độ).                                                                                           |
+| `Dc2Dm9E6.js`                                | Store cài đặt (`Toggle crouch`, `Refill shield`, `Next bot through walls`, `Blood`, `Auto trades`...), audio synth, keybinds, minimap, chấm điểm Pre-aim, Buy Menu và nhãn desktop (`'Vaim desktop'`).             |
+| `Hwnlm6zD.js`                                | HUD trong trận (`KillBannerHud`, `RawInputNotice`, `AirWallHint`, `RopeHint`, `BotOrderOverlay`, `AimAidsPanel`) và phát sự kiện `aim-local-result`.                                                               |
+| `BLcEqh__.js`, `BPUvDycd.js`, `D_iGclxB.js`  | Offline Favorites/Rankings (`BLcEqh__`), Catalog helpers & tính sao (`BPUvDycd`), Validator Schema v2 & dựng hình học khối (`D_iGclxB`).                                                                           |
+| `DylGn4iT.js`                                | Module export URL logo (`/icon-aim-192.png`).                                                                                                                                                                      |
+| `De9yqluI.js` (trong `base/`)                | Cấu hình tiêu đề, mô tả, SEO/meta tags (`Vaim`, `https://vaim.invalid`) và thẻ icon/manifest HTML.                                                                                                                 |
 
 ### 3.2. Kiến Trúc Đa Luồng (`app/site/local/`)
 
@@ -175,7 +175,7 @@ Trong bản đóng gói (hoặc khi chạy qua `worker-test-main.cjs`), engine m
 - **Main Thread Bridge (`threaded-game-bridge.mjs`):** Chuyển quyền điều khiển `<canvas class="al-stage-canvas">` qua `transferControlToOffscreen()` tới `/local/worker-game-entry.mjs?v=timeline-1`. Main thread giữ trách nhiệm xử lý Web Audio (`__workerGameAudio`), đồng bộ hai chiều `localStorage` qua hook `Storage.prototype` và nhận state HUD ~60 Hz.
 - **Worker DOM Shim (`worker-game-dom.mjs`, `worker-game-wire.mjs`):** Giả lập DOM tối giản, `Image`, `Storage`, `ResizeObserver` ngay trong Worker.
 - **Raw Mouse Ring Buffer (`shared-mouse-v1`, `mouse-retime-v1`):** Lắng nghe `pointerrawupdate` sau `requestPointerLock({ unadjustedMovement: true })`. Khi có `SharedArrayBuffer`, Main thread ghi trực tiếp vào ring buffer 1024 slot bằng `Atomics`; Worker gọi `drainMouse()` đầu mỗi frame và trước mọi thao tác bắn. Tùy chọn **Smooth aim** (`localStorage["aim-smooth-aim-v1"]`) nội suy chuyển động chuột theo cửa sổ ~2–3 ms.
-- **Pacing & Phục Hồi GPU (`worker-game-scheduler.mjs`, `gpu-fence-recovery.mjs`):** Chế độ *Display-paced* tự đo chu kỳ quét màn hình kèm watchdog chống Chromium bóp khung hình; chế độ *Unlimited* đẩy chu kỳ vẽ bằng `MessageChannel`.
+- **Pacing & Phục Hồi GPU (`worker-game-scheduler.mjs`, `gpu-fence-recovery.mjs`):** Chế độ _Display-paced_ tự đo chu kỳ quét màn hình kèm watchdog chống Chromium bóp khung hình; chế độ _Unlimited_ đẩy chu kỳ vẽ bằng `MessageChannel`.
 
 ### 3.3. Hệ Thống Gameplay, Đặc Vụ Mới và Phân Biệt Độ Khó
 
@@ -196,31 +196,31 @@ Trong bản đóng gói (hoặc khi chạy qua `worker-test-main.cjs`), engine m
 
 **Danh sách 12 bản đồ thực, 3 đấu trường và Trường bắn (`app/site/local-api/maps`):**
 
-| Map ID | Tên bản đồ | Hỗ trợ Ropes | Dung lượng chuẩn (`bytes`) | Đặc điểm kỹ thuật |
-| --- | --- | --- | --- | --- |
-| `ascent` | Ascent | Không | ~75.9 MB | Bản đồ tiêu chuẩn (16 bài tập) |
-| `bonsai` | Split | Có | ~76.5 MB | Có `.ropes.json` (15 bài tập) |
-| `triad` | Haven | Không | ~61.0 MB | Hỗ trợ culling `ranges` (`WEBGL_multi_draw`) (13 bài tập) |
-| `plummet` | Summit | Có | ~91.8 MB | Có `.ropes.json` (6 bài tập) |
-| `jam` | Lotus | Có | ~45.7 MB | Có `.ropes.json` (7 bài tập) |
-| `infinity` | Abyss | Có | ~12.4 MB | Có `.ropes.json` (6 bài tập) |
-| `rook` | Corrode | Không | ~82.6 MB | Hỗ trợ `ranges`, vá va chạm tại `map-collision-fixes.mjs` (8 bài tập) |
-| `duality` | Bind | Không | ~59.6 MB | Có teleporter logic theo scene (6 bài tập) |
-| `juliett` | Sunset | Không | ~67.9 MB | Bản đồ tiêu chuẩn (15 bài tập) |
-| `pitt` | Pearl | Không | ~75.1 MB | Gom texture bằng `pearl-batching.mjs` (6 bài tập) |
-| `port` | Icebox | Có | ~55.5 MB | Có `.ropes.json` (6 bài tập) |
-| `canyon` | Fracture | Có | ~45.9 MB | Mới ở v1.1.0, có `.ropes.json` (6 bài tập) |
-| `aimrush1` | Aim Rush — Layout 1 | Không | ~295 KB | Đấu trường Aim Rush cấu hình nhiều bot |
-| `aimrush2` | Aim Rush — Layout 2 | Không | ~211 KB | Đấu trường Aim Rush nhiều góc đẩy |
-| `fastreflex` | Aim Reflex | Không | ~915 KB | Đấu trường luyện phản xạ nhanh |
-| `training` | Training range | Không | SVG + ~1.4 MB PNG | Khu tập khối và đấu trường blank |
+| Map ID       | Tên bản đồ          | Hỗ trợ Ropes | Dung lượng chuẩn (`bytes`) | Đặc điểm kỹ thuật                                                     |
+| ------------ | ------------------- | ------------ | -------------------------- | --------------------------------------------------------------------- |
+| `ascent`     | Ascent              | Không        | ~75.9 MB                   | Bản đồ tiêu chuẩn (16 bài tập)                                        |
+| `bonsai`     | Split               | Có           | ~76.5 MB                   | Có `.ropes.json` (15 bài tập)                                         |
+| `triad`      | Haven               | Không        | ~61.0 MB                   | Hỗ trợ culling `ranges` (`WEBGL_multi_draw`) (13 bài tập)             |
+| `plummet`    | Summit              | Có           | ~91.8 MB                   | Có `.ropes.json` (6 bài tập)                                          |
+| `jam`        | Lotus               | Có           | ~45.7 MB                   | Có `.ropes.json` (7 bài tập)                                          |
+| `infinity`   | Abyss               | Có           | ~12.4 MB                   | Có `.ropes.json` (6 bài tập)                                          |
+| `rook`       | Corrode             | Không        | ~82.6 MB                   | Hỗ trợ `ranges`, vá va chạm tại `map-collision-fixes.mjs` (8 bài tập) |
+| `duality`    | Bind                | Không        | ~59.6 MB                   | Có teleporter logic theo scene (6 bài tập)                            |
+| `juliett`    | Sunset              | Không        | ~67.9 MB                   | Bản đồ tiêu chuẩn (15 bài tập)                                        |
+| `pitt`       | Pearl               | Không        | ~75.1 MB                   | Gom texture bằng `pearl-batching.mjs` (6 bài tập)                     |
+| `port`       | Icebox              | Có           | ~55.5 MB                   | Có `.ropes.json` (6 bài tập)                                          |
+| `canyon`     | Fracture            | Có           | ~45.9 MB                   | Mới ở v1.1.1, có `.ropes.json` (6 bài tập)                            |
+| `aimrush1`   | Aim Rush — Layout 1 | Không        | ~295 KB                    | Đấu trường Aim Rush cấu hình nhiều bot                                |
+| `aimrush2`   | Aim Rush — Layout 2 | Không        | ~211 KB                    | Đấu trường Aim Rush nhiều góc đẩy                                     |
+| `fastreflex` | Aim Reflex          | Không        | ~915 KB                    | Đấu trường luyện phản xạ nhanh                                        |
+| `training`   | Training range      | Không        | SVG + ~1.4 MB PNG          | Khu tập khối và đấu trường blank                                      |
 
 **Quy tắc an toàn khi chỉnh sửa Game Engine & Minified Bundles:**
 
-| Mức độ | File / Thành phần | Nguyên tắc kỹ thuật |
-| --- | --- | --- |
-| An toàn | `app/*.js`, `app/*.css`, `app/studio/*`, `app/site/local/*.mjs`, `scenarios/*.json` | JavaScript/JSON chuẩn, kiểm thử trực tiếp bằng `npm start` và `npm run verify`. |
-| Cẩn trọng | `ChJ6FlD4.js`, `Hwnlm6zD.js`, `De9yqluI.js`, `BLcEqh__.js`, `BPUvDycd.js` | Phải sửa giống hệt trên cả 2 bản sao (`app/site/next/js/` và `app/site/_assets/r20261021-1/next/js/`). Giữ nguyên tên biến/export rút gọn. |
+| Mức độ       | File / Thành phần                                                                                                                                                                                                                                                                 | Nguyên tắc kỹ thuật                                                                                                                                                                                                                                                                                              |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| An toàn      | `app/*.js`, `app/*.css`, `app/studio/*`, `app/site/local/*.mjs`, `scenarios/*.json`                                                                                                                                                                                               | JavaScript/JSON chuẩn, kiểm thử trực tiếp bằng `npm start` và `npm run verify`.                                                                                                                                                                                                                                  |
+| Cẩn trọng    | `ChJ6FlD4.js`, `Hwnlm6zD.js`, `De9yqluI.js`, `BLcEqh__.js`, `BPUvDycd.js`                                                                                                                                                                                                         | Phải sửa giống hệt trên cả 2 bản sao (`app/site/next/js/` và `app/site/_assets/r20261021-1/next/js/`). Giữ nguyên tên biến/export rút gọn.                                                                                                                                                                       |
 | Vùng cấm sửa | `open-aim-aids` (`data-action`), `open-aim.invalid` (URL guard trong `CnrSARj_.js`, `Dc2Dm9E6.js`, `Hwnlm6zD.js`, `OkAdunfX.js`), hàm `getVersion()` nội bộ trong `index.uPZ7wDgX.js`, các chuỗi neo của `worker-test-main.cjs` trong `BiMsX6Xn.js`, `Dc2Dm9E6.js`, `OkAdunfX.js` | `open-aim-aids` là ID action DOM nội bộ; `open-aim.invalid` là nhánh rewrite đường dẫn cục bộ; `getVersion()` là version riêng của gói thư viện bên thứ ba; làm sai lệch chuỗi neo của `worker-test-main.cjs` khiến bản đóng gói `Vaim.exe` / `Vaim-Setup.exe` gặp `AssertionError` và crash ngay khi khởi động. |
 
 ---
@@ -231,18 +231,18 @@ Trong bản đóng gói (hoặc khi chạy qua `worker-test-main.cjs`), engine m
 
 Toàn bộ CSS (`HIDE_CSS` tích hợp `WORKSHOP_HIDE_CSS`, `UI_CSS`, `THEME_CSS` gộp 4 stylesheet, `OFFLINE_CSS`, `VALORANT_IMPORT_CSS`, `RELEASE_UPDATES_CSS`) và danh sách script trong `UI_SCRIPTS` được tiêm tự động khi trang game sẵn sàng:
 
-| Nhóm | File (`app/`) | Chức năng chính | DOM Hooks / Globals / Storage chính |
-| --- | --- | --- | --- |
-| Core & Watch | `page-watch.js`, `has-classes.js`, `smooth-scroll.js` | `MutationObserver` dùng chung (tạm ngưng khi pointer lock) và class tối ưu hóa thay thế `:has()` | `window.__aimWatchPage` |
-| Ngôn ngữ & Thương hiệu | `i18n/runtime.js`, `language.js`, `brand-name.js` | Bộ dịch DOM/CSS/Canvas 2D, tab Ngôn ngữ (`vi` đầu tiên & mặc định), gắn logo `/local/vaim-logo.png` | `window.__aimLang`, `__aimLanguageTab`, `__aimBrandName`, LS: `aim-ui-lang` |
-| Lobby & Shell | `startup-screen.js`, `lobby-bar.js`, `player-tools.js`, `interface-mode.js`, `exit-button.js`, `studio-launch.js` | Loading screen (`VAIM`), Top bar & menu Tools, Sens tools / Backups, Interface mode, nút Exit, mở Studio | `window.__aimStartupScreen`, `__aimLobbyBar`, `__aimTools`, `__aimExitButton` |
-| Match Lobby & Playlists | `match-lobby.js` (+ `.css`), `playlist.js` (+ `.css`), `drill-plan.js` | Sảnh chọn trận mới, thống kê giờ tập (`al-hours-played-v1`), sơ đồ vị trí bot 2D, danh sách tập nối tiếp (Playlists) | `window.__aimMatchLobby`, `__aimPlaylist`, `__aimHours`, LS: `es-ml-picks` |
-| Kho đồ & Bài tập | `local-customization.js`, `collection.js`, `target-workshop.js`, `enemy-rank-cards.js`, `aim-rush-bots-ui.js` | Skin vũ khí/cận chiến, Target Workshop, Rank bot 10 cấp trên card, chỉnh số bot cho Aim Rush | `window.__aimCollection`, `__aimTargetWorkshop`, `__aimEnemyRankCards` |
-| Workshop (Flagged) | `community-workshop.js`, `workshop-layout.js` (+ `.css`), `workshop-3d-covers.js` | **Chỉ nạp khi `COMMUNITY_WORKSHOP_ENABLED === true`:** trình duyệt & bố cục Community Workshop, tự tạo cover 3D | `window.__aimCommunityControls`, `__aimWorkshopLayout` |
-| Gameplay & HUD | `agent-picker.js`, `video-settings.js`, `scope-zoom-setting.js`, `sniper-scopes.js`, `shooting-error.js`, `hit-sound.js`, `fan-audio.js`, `angle-aids.js`, `advanced-tracers.js`, `frame-meter.js` | Đổi 6 đặc vụ (`N`), tùy chỉnh hình ảnh (`Map textures`, `Map lamps`, `Bot ragdoll`, `Smooth aim`, `Map culling`), ống ngắm, biểu đồ đạn, hit sound, tracer, FPS counter | `window.__aimAgentPicker`, `__aimVideoControls`, `__aimShotGraph`, `__aimFrameMeter` |
-| Tiện ích Desktop | `valorant-import*.js`, `release-updates-ui.js` | Nhập cấu hình VALORANT và hộp thoại cập nhật / Delta patch | Modal CSS (`valorant-import.css`, `release-updates.css`) |
+| Nhóm                    | File (`app/`)                                                                                                                                                                                      | Chức năng chính                                                                                                                                                         | DOM Hooks / Globals / Storage chính                                                  |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Core & Watch            | `page-watch.js`, `has-classes.js`, `smooth-scroll.js`                                                                                                                                              | `MutationObserver` dùng chung (tạm ngưng khi pointer lock) và class tối ưu hóa thay thế `:has()`                                                                        | `window.__aimWatchPage`                                                              |
+| Ngôn ngữ & Thương hiệu  | `i18n/runtime.js`, `language.js`, `brand-name.js`                                                                                                                                                  | Bộ dịch DOM/CSS/Canvas 2D, tab Ngôn ngữ (`vi` đầu tiên & mặc định), gắn logo `/local/vaim-logo.png`                                                                     | `window.__aimLang`, `__aimLanguageTab`, `__aimBrandName`, LS: `aim-ui-lang`          |
+| Lobby & Shell           | `startup-screen.js`, `lobby-bar.js`, `player-tools.js`, `interface-mode.js`, `exit-button.js`, `studio-launch.js`                                                                                  | Loading screen (`VAIM`), Top bar & menu Tools, Sens tools / Backups, Interface mode, nút Exit, mở Studio                                                                | `window.__aimStartupScreen`, `__aimLobbyBar`, `__aimTools`, `__aimExitButton`        |
+| Match Lobby & Playlists | `match-lobby.js` (+ `.css`), `playlist.js` (+ `.css`), `drill-plan.js`                                                                                                                             | Sảnh chọn trận mới, thống kê giờ tập (`al-hours-played-v1`), sơ đồ vị trí bot 2D, danh sách tập nối tiếp (Playlists)                                                    | `window.__aimMatchLobby`, `__aimPlaylist`, `__aimHours`, LS: `es-ml-picks`           |
+| Kho đồ & Bài tập        | `local-customization.js`, `collection.js`, `target-workshop.js`, `enemy-rank-cards.js`, `aim-rush-bots-ui.js`                                                                                      | Skin vũ khí/cận chiến, Target Workshop, Rank bot 10 cấp trên card, chỉnh số bot cho Aim Rush                                                                            | `window.__aimCollection`, `__aimTargetWorkshop`, `__aimEnemyRankCards`               |
+| Workshop (Flagged)      | `community-workshop.js`, `workshop-layout.js` (+ `.css`), `workshop-3d-covers.js`                                                                                                                  | **Chỉ nạp khi `COMMUNITY_WORKSHOP_ENABLED === true`:** trình duyệt & bố cục Community Workshop, tự tạo cover 3D                                                         | `window.__aimCommunityControls`, `__aimWorkshopLayout`                               |
+| Gameplay & HUD          | `agent-picker.js`, `video-settings.js`, `scope-zoom-setting.js`, `sniper-scopes.js`, `shooting-error.js`, `hit-sound.js`, `fan-audio.js`, `angle-aids.js`, `advanced-tracers.js`, `frame-meter.js` | Đổi 6 đặc vụ (`N`), tùy chỉnh hình ảnh (`Map textures`, `Map lamps`, `Bot ragdoll`, `Smooth aim`, `Map culling`), ống ngắm, biểu đồ đạn, hit sound, tracer, FPS counter | `window.__aimAgentPicker`, `__aimVideoControls`, `__aimShotGraph`, `__aimFrameMeter` |
+| Tiện ích Desktop        | `valorant-import*.js`, `release-updates-ui.js`                                                                                                                                                     | Nhập cấu hình VALORANT và hộp thoại cập nhật / Delta patch                                                                                                              | Modal CSS (`valorant-import.css`, `release-updates.css`)                             |
 
-*Lưu ý:* `app/frame-log.js` chỉ được nạp khi `AIM_FRAME_LOG=1`; `performance-meter.mjs` chỉ nạp khi chạy unpackaged (`!app.isPackaged`).
+_Lưu ý:_ `app/frame-log.js` chỉ được nạp khi `AIM_FRAME_LOG=1`; `performance-meter.mjs` chỉ nạp khi chạy unpackaged (`!app.isPackaged`).
 
 ### 4.2. Hệ Thống Icon, Favicon và Branding Vaim
 
@@ -275,19 +275,19 @@ Studio chạy độc lập tại `/studio/` với bộ module thuần DOM và Th
 
 Toàn bộ **119 kịch bản** trong `scenarios/*.json` tuân thủ cấu trúc `{ "item": {...}, "scene": {...} }`, trong đó `scene.doc` là Object JSON (được `scripts/build-scenarios.mjs` chuỗi hóa thành string khi tạo `app/training-set.json`):
 
-| Trường của `doc` | Kiểu | Mô tả chi tiết |
-| --- | --- | --- |
-| `schemaVersion` | `number` | Cố định bằng `2`. |
-| `meta` | `object` | `{ id, name, seed, createdAt }`. |
-| `environment` | `object` | `{ skyColor, fogNear, fogFar, ambientIntensity, keyLightIntensity, fogEnabled, map?, lightingVersion?, studioArenaSize? }`. Bỏ `map` khi dùng arena tự dựng. |
-| `blocks[]` | `array` | Vật cản/công trình: `{ id, shape ("plane" \| "box" \| "ramp" \| "stairs" \| "opening" \| "cylinder" \| "hollow"), position: {x,y,z}, rotationY, size: {x,y,z}, color, collidable, bulletCollidable?, transparent?, surface?, surfaceStyle?, surfaceScale?, steps?, hole?, thickness?, openFaces? }`. |
-| `playerSpawn` / `playerSpawns[]` | `object` / `array` | `{ position: {x,y,z}, yaw (rad) }`. |
-| `actors[]` | `array` | Template bot/mục tiêu: `{ id, name, body: { shape, headSize, bodyWidth, bodyHeight, look?, weapon?, motion?, radius? }, color, health?, hitSlow?, studioTargetContrast?, studioCrouch?, behaviors[] }`. Hỗ trợ `respawn`, `shooter`, `strafe`, `path`, `cross`, `jump`, `replay` (Copycat), `sway`, `decay`, `hunter`, `mirror`. |
-| `spawners[]` | `array` | Điểm sinh bot cố định/vùng/lưới (`kind: "fixed" \| "area" \| "grid"`): `actorTemplateId`, `position`, `size`, `maxAlive`, `spawnDelay`, `faceTarget`, `groundSnap`, `trigger?`, `afterKill?`. |
-| `dispatchers[]` | `array?` | Điều phối bot theo lượt / ngẫu nhiên / wave / auto-trade: `routes[]`, `order`, `repeat?`, `maxAlive`, `interval`, `killDelay?`, `firstDelay?`, `trigger?`, `afterKill?`, `wave?`, `tradeD?`. |
-| `props[]` | `array?` | Vật thể phụ (smoke...). |
-| `waves` | `object?` | Cấu hình các đợt bot: `{ order, first, gap, limit, count, endRound?, hp, hpAmount?, ammo, total, plans[] }`. |
-| `rules` | `object` | `{ duration, scoring, weapon, playerMovable, fireMode, targetsInvincible?, playerDeath?, healOnKill?, healAmount?, headshotOnly?, trackNoFire?, holdDot?, ... }`. |
+| Trường của `doc`                 | Kiểu               | Mô tả chi tiết                                                                                                                                                                                                                                                                                                                   |
+| -------------------------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `schemaVersion`                  | `number`           | Cố định bằng `2`.                                                                                                                                                                                                                                                                                                                |
+| `meta`                           | `object`           | `{ id, name, seed, createdAt }`.                                                                                                                                                                                                                                                                                                 |
+| `environment`                    | `object`           | `{ skyColor, fogNear, fogFar, ambientIntensity, keyLightIntensity, fogEnabled, map?, lightingVersion?, studioArenaSize? }`. Bỏ `map` khi dùng arena tự dựng.                                                                                                                                                                     |
+| `blocks[]`                       | `array`            | Vật cản/công trình: `{ id, shape ("plane" \| "box" \| "ramp" \| "stairs" \| "opening" \| "cylinder" \| "hollow"), position: {x,y,z}, rotationY, size: {x,y,z}, color, collidable, bulletCollidable?, transparent?, surface?, surfaceStyle?, surfaceScale?, steps?, hole?, thickness?, openFaces? }`.                             |
+| `playerSpawn` / `playerSpawns[]` | `object` / `array` | `{ position: {x,y,z}, yaw (rad) }`.                                                                                                                                                                                                                                                                                              |
+| `actors[]`                       | `array`            | Template bot/mục tiêu: `{ id, name, body: { shape, headSize, bodyWidth, bodyHeight, look?, weapon?, motion?, radius? }, color, health?, hitSlow?, studioTargetContrast?, studioCrouch?, behaviors[] }`. Hỗ trợ `respawn`, `shooter`, `strafe`, `path`, `cross`, `jump`, `replay` (Copycat), `sway`, `decay`, `hunter`, `mirror`. |
+| `spawners[]`                     | `array`            | Điểm sinh bot cố định/vùng/lưới (`kind: "fixed" \| "area" \| "grid"`): `actorTemplateId`, `position`, `size`, `maxAlive`, `spawnDelay`, `faceTarget`, `groundSnap`, `trigger?`, `afterKill?`.                                                                                                                                    |
+| `dispatchers[]`                  | `array?`           | Điều phối bot theo lượt / ngẫu nhiên / wave / auto-trade: `routes[]`, `order`, `repeat?`, `maxAlive`, `interval`, `killDelay?`, `firstDelay?`, `trigger?`, `afterKill?`, `wave?`, `tradeD?`.                                                                                                                                     |
+| `props[]`                        | `array?`           | Vật thể phụ (smoke...).                                                                                                                                                                                                                                                                                                          |
+| `waves`                          | `object?`          | Cấu hình các đợt bot: `{ order, first, gap, limit, count, endRound?, hp, hpAmount?, ammo, total, plans[] }`.                                                                                                                                                                                                                     |
+| `rules`                          | `object`           | `{ duration, scoring, weapon, playerMovable, fireMode, targetsInvincible?, playerDeath?, healOnKill?, healAmount?, headshotOnly?, trackNoFire?, holdDot?, ... }`.                                                                                                                                                                |
 
 `scripts/build-scenarios.mjs --check` kiểm tra tên file phải khớp `/^[a-z0-9]+(-[a-z0-9]+)*\.json$/`, không trùng `shareCode` hoặc `name`, và `sceneKey === "set-" + shareCode`.
 
@@ -304,12 +304,12 @@ Hệ thống dịch runtime không xâm lấn chuỗi gốc tiếng Anh trong m�
 3. `app/i18n/runtime.js` tra từ điển phẳng theo 6 tầng: `EXACT` -> `SHAPES` (khớp số `{}` và đảo vị trí `{1}` `{2}`) -> danh sách đánh số -> `PATTERNS` (wildcard `{}` đệ quy) -> `LOWER` -> `lookupLine` (tách từng câu theo `.!?;`).
 4. Áp dụng tự động lên **4 kênh**: Text nodes (`TreeWalker` + `MutationObserver`), Attributes (`title`, `placeholder`, `aria-label`, `alt`, `input.value`), CSS `content: "..."` (`<style data-aim-lang-css>`), và Canvas 2D (`fillText`, `strokeText`, `measureText`).
 
-| Bộ từ điển (`app/i18n/`) | Số key hiện có | Vai trò |
-| --- | ---: | --- |
-| `vi.json` | 4.463 | Ngôn ngữ mặc định (đứng đầu danh sách chọn), phủ 100% các key đối chiếu với `ko/ja/zh`. |
-| `ko.json` | 4.359 | Ngôn ngữ Hàn Quốc. |
-| `ja.json` | 4.286 | Ngôn ngữ Nhật Bản. |
-| `zh.json` | 4.358 | Ngôn ngữ Trung Quốc (Giản thể). |
+| Bộ từ điển (`app/i18n/`) | Số key hiện có | Vai trò                                                                                 |
+| ------------------------ | -------------: | --------------------------------------------------------------------------------------- |
+| `vi.json`                |          4.467 | Ngôn ngữ mặc định (đứng đầu danh sách chọn), phủ 100% các key đối chiếu với `ko/ja/zh`. |
+| `ko.json`                |          4.359 | Ngôn ngữ Hàn Quốc.                                                                      |
+| `ja.json`                |          4.286 | Ngôn ngữ Nhật Bản.                                                                      |
+| `zh.json`                |          4.358 | Ngôn ngữ Trung Quốc (Giản thể).                                                         |
 
 ### 6.2. Quy Tắc Bắt Buộc Khi Phát Triển Tính Năng Mới
 
@@ -358,12 +358,12 @@ Khi triển khai bản Web Static lên Internet, cần tách Frontend Static Hos
 
 ### 8.3. Ranh Giới Kỹ Thuật Giữa Desktop Electron và Web Browser
 
-| Khả năng kỹ thuật | Desktop Electron (`Vaim`) | Web Browser thuần |
-| --- | --- | --- |
-| Tắt VSync và Unlimited FPS | Hỗ trợ trực tiếp (`--disable-gpu-vsync`, `MessageChannel` loop) | Bị giới hạn bởi tần số quét màn hình (`requestAnimationFrame`) |
-| Giữ Fullscreen khi nhấn `Esc` | Dùng `win.setFullScreen(true)`, phím `Esc` chỉ mở menu Pause | Không thể chặn: chuẩn bảo mật trình duyệt tự thoát Fullscreen khi nhấn `Esc` |
-| Dữ liệu bền vững và Auto-Backup | Lưu cố định tại `%APPDATA%\Vaim` + tự sao lưu `%APPDATA%\Vaim-Backups` | Lưu tại trình duyệt, dễ mất khi xóa site data |
-| Tải tài nguyên bản đồ nặng | Sẵn toàn bộ trên đĩa, chạy 100% Offline | Tải từng bản đồ (~12–92 MB/map) qua CDN |
+| Khả năng kỹ thuật               | Desktop Electron (`Vaim`)                                              | Web Browser thuần                                                            |
+| ------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Tắt VSync và Unlimited FPS      | Hỗ trợ trực tiếp (`--disable-gpu-vsync`, `MessageChannel` loop)        | Bị giới hạn bởi tần số quét màn hình (`requestAnimationFrame`)               |
+| Giữ Fullscreen khi nhấn `Esc`   | Dùng `win.setFullScreen(true)`, phím `Esc` chỉ mở menu Pause           | Không thể chặn: chuẩn bảo mật trình duyệt tự thoát Fullscreen khi nhấn `Esc` |
+| Dữ liệu bền vững và Auto-Backup | Lưu cố định tại `%APPDATA%\Vaim` + tự sao lưu `%APPDATA%\Vaim-Backups` | Lưu tại trình duyệt, dễ mất khi xóa site data                                |
+| Tải tài nguyên bản đồ nặng      | Sẵn toàn bộ trên đĩa, chạy 100% Offline                                | Tải từng bản đồ (~12–92 MB/map) qua CDN                                      |
 
 ---
 
@@ -371,16 +371,16 @@ Khi triển khai bản Web Static lên Internet, cần tách Frontend Static Hos
 
 ### 9.1. Biến Môi Trường Điều Khiển Runtime
 
-| Biến môi trường | Giá trị / Định dạng | Tác dụng |
-| --- | --- | --- |
-| `AIM_PORT` | Số nguyên `1024..65535` | Ghi đè cổng HTTP cục bộ (mặc định `8000` khi packaged, `8137` khi dev). |
-| `AIM_PROFILE` | Đường dẫn thư mục | Ghi đè thư mục chứa `appData` và `userData` khi kiểm thử. |
-| `AIM_FRAME_LOG` | `"1"` | Bật tiêm `app/frame-log.js` để ghi lại thông số các frame chậm vào `diagnostics/frame-logs/`. |
-| `AIM_COMMUNITY_WORKSHOP` | `"1"` | Bật lại tab Community Workshop, `window.__aimDesktop.workshop` và nút Publish trong Studio. |
-| `AIM_WORKSHOP_API` | URL `http(s)://...` | Chỉ định địa chỉ Backend Community Workshop tùy chỉnh khi `AIM_COMMUNITY_WORKSHOP=1`. |
-| `AIM_DISCORD_CLIENT_ID` | Chuỗi Client ID | Discord OAuth2 Client ID cho tính năng đăng nhập Workshop. |
-| `VAIM_UPDATE_TEST_SERVER` | URL `http://127.0.0.1:<port>` | Giả lập server GitHub Releases trong bộ test auto-updater / delta patch. |
-| `AIM_UPDATE_PREVIEW_VERSION` | Chuỗi `X.Y.Z` | Dùng ở chế độ dev (`!app.isPackaged`) để xem thử hộp thoại cập nhật. |
+| Biến môi trường              | Giá trị / Định dạng           | Tác dụng                                                                                      |
+| ---------------------------- | ----------------------------- | --------------------------------------------------------------------------------------------- |
+| `AIM_PORT`                   | Số nguyên `1024..65535`       | Ghi đè cổng HTTP cục bộ (mặc định `8000` khi packaged, `8137` khi dev).                       |
+| `AIM_PROFILE`                | Đường dẫn thư mục             | Ghi đè thư mục chứa `appData` và `userData` khi kiểm thử.                                     |
+| `AIM_FRAME_LOG`              | `"1"`                         | Bật tiêm `app/frame-log.js` để ghi lại thông số các frame chậm vào `diagnostics/frame-logs/`. |
+| `AIM_COMMUNITY_WORKSHOP`     | `"1"`                         | Bật lại tab Community Workshop, `window.__aimDesktop.workshop` và nút Publish trong Studio.   |
+| `AIM_WORKSHOP_API`           | URL `http(s)://...`           | Chỉ định địa chỉ Backend Community Workshop tùy chỉnh khi `AIM_COMMUNITY_WORKSHOP=1`.         |
+| `AIM_DISCORD_CLIENT_ID`      | Chuỗi Client ID               | Discord OAuth2 Client ID cho tính năng đăng nhập Workshop.                                    |
+| `VAIM_UPDATE_TEST_SERVER`    | URL `http://127.0.0.1:<port>` | Giả lập server GitHub Releases trong bộ test auto-updater / delta patch.                      |
+| `AIM_UPDATE_PREVIEW_VERSION` | Chuỗi `X.Y.Z`                 | Dùng ở chế độ dev (`!app.isPackaged`) để xem thử hộp thoại cập nhật.                          |
 
 ### 9.2. Lệnh Chạy, Kiểm Thử, Đồng Bộ và Đóng Gói
 
