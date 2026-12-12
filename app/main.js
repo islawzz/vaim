@@ -610,6 +610,17 @@ app.commandLine.appendSwitch("force-prefers-no-reduced-motion");
 
 let meta = {};
 let mainWindow = null;
+let httpServer = null;
+
+function closeHttpServer() {
+  if (!httpServer) return;
+  const srv = httpServer;
+  httpServer = null;
+  try {
+    srv.close();
+    srv.closeAllConnections?.();
+  } catch {}
+}
 
 // path-guard-v1 (14 Nov 2026): Windows also splits paths on "\" and accepts "C:" drive parts, so a
 // request like "/%5C..%5C..%5CWindows%5Cwin.ini" used to reach any file on the PC. Split on both
@@ -1646,7 +1657,7 @@ app.whenReady().then(async () => {
     return;
   }
   try {
-    await startServer();
+    httpServer = await startServer();
   } catch (err) {
     const msg = err && err.code === "EADDRINUSE"
       ? `Port ${PORT} is already in use by another program.\n\nClose it (for example a running aim_offline.py) and start Vaim again, or start it on another port with --port=<number> (for example --port=8001). Settings and training history are saved per port, and Discord sign-in for the Community Workshop only works on the usual port.`
@@ -1656,8 +1667,9 @@ app.whenReady().then(async () => {
     return;
   }
   mainWindow = createWindow(ORIGIN + START_PATH);
+  app.once("will-quit", closeHttpServer);
   // In-app updater (from 1.3.0): checks GitHub releases in the installed app only.
-  require("./release-updates").register(() => mainWindow);
+  require("./release-updates").register(() => mainWindow, { closeServer: closeHttpServer });
   mainWindow.on("closed", () => app.quit());
 });
 

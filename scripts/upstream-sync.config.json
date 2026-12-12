@@ -29,6 +29,10 @@
     "app/build/icon.ico",
     "app/build/icon.png",
     "app/build/installer.nsh",
+    "app/release-updates.js",
+    "app/release-updates-ui.js",
+    "app/patch-update.js",
+    "app/patch-apply.cjs",
     "app/brand-name.js",
     "app/language.js",
     "app/i18n/vi.json",
@@ -51,7 +55,9 @@
     "scripts/upstream-sync.state.json",
     "scripts/sync-upstream.mjs",
     "scripts/apply-vaim-overlay.mjs",
-    "scripts/verify-vaim.mjs"
+    "scripts/verify-vaim.mjs",
+    "scripts/build-update-pack.mjs",
+    "scripts/test-release-updates.cjs"
   ],
   "scopes": {
     "assets": [

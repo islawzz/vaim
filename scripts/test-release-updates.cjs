@@ -150,3 +150,44 @@ test('Vaim installer and install folder names', t => {
   fs.rmSync(path.join(f.target, 'Vaim.exe')); fs.writeFileSync(path.join(f.target, 'vaim.exe'), 'new app');
   assert.equal(f.updater.selectDirectory(f.target).directory, f.target);
 });
+test('optional delta manifest parsing and patch planning/range grouping', () => {
+  const patch = require('../app/patch-update');
+  const r = release('v1.2.0');
+  const manifestRaw = Buffer.from('{"format":1}');
+  r.assets.push({
+    name: 'Vaim-manifest.json',
+    state: 'uploaded',
+    size: manifestRaw.length,
+    digest: 'sha256:' + crypto.createHash('sha256').update(manifestRaw).digest('hex'),
+    browser_download_url: 'https://github.com/trchicuong/vaim/releases/download/v1.2.0/Vaim-manifest.json',
+  });
+  const parsed = parseRelease(r, '1.1.2');
+  assert(parsed.manifest && parsed.manifest.size === manifestRaw.length);
+
+  const validHash = 'a'.repeat(64);
+  const oldHash = 'b'.repeat(64);
+  const manifest = patch.parseManifest({
+    format: 1,
+    version: '1.2.0',
+    electron: '44.9.2',
+    files: [
+      { path: 'app.asar', size: 100, sha256: validHash, tag: 'v1.2.0', part: 1, offset: 0, length: 60, gz: true },
+      { path: 'site/keep.txt', size: 10, sha256: oldHash, tag: 'v1.1.2', part: 1, offset: 0, length: 10, gz: false },
+      { path: 'site/new.txt', size: 20, sha256: validHash, tag: 'v1.2.0', part: 1, offset: 100, length: 20, gz: false },
+    ],
+  }, '1.2.0');
+  const local = new Map([
+    ['app.asar', { size: 90, sha256: oldHash }],
+    ['site/keep.txt', { size: 10, sha256: oldHash }],
+    ['site/obsolete.txt', { size: 5, sha256: oldHash }],
+  ]);
+  const plan = patch.planPatch(manifest, local);
+  assert.deepEqual(plan.download.map(f => f.path), ['app.asar', 'site/new.txt']);
+  assert.deepEqual(plan.remove, ['site/obsolete.txt']);
+  assert.equal(plan.bytes, 80);
+
+  const ranges = patch.groupRanges(plan.download);
+  assert.equal(ranges.length, 1);
+  assert.equal(ranges[0].start, 0);
+  assert.equal(ranges[0].end, 120);
+});

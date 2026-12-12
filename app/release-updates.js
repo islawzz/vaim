@@ -267,7 +267,7 @@ function launchPatchHelper(helper, planFile) {
   });
 }
 
-function register(getWindow) {
+function register(getWindow, hooks = {}) {
   const { app, ipcMain, dialog, shell, session } = require("electron");
   // Test launchers start Electron with a script, where app.getVersion() is Electron's own version;
   // the game's version is the one in package.json (an installed build reports the same).
@@ -289,7 +289,15 @@ function register(getWindow) {
     supported: app.isPackaged && process.platform === "win32" && !process.env.PORTABLE_EXECUTABLE_FILE,
     notify(state) { const win = getWindow(); if (win && !win.isDestroyed() && !win.webContents.isDestroyed()) win.webContents.send("aim:updates:state", state); },
     async beforeInstall() { session.defaultSession.flushStorageData(); await session.defaultSession.cookies.flushStore(); },
-    quit: () => app.quit(),
+    quit() {
+      try { hooks.closeServer?.(); } catch {}
+      try {
+        const win = getWindow();
+        if (win && !win.isDestroyed()) win.destroy();
+      } catch {}
+      app.quit();
+      setTimeout(() => app.exit(0), 2500).unref();
+    },
   });
   function handle(name, callback) {
     ipcMain.handle("aim:updates:" + name, async event => {

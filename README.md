@@ -2,13 +2,16 @@
 
 > Ứng dụng luyện tập ngắm bắn VALORANT offline trên bản đồ thực với độ giật súng và độ chính xác di chuyển thực tế, giao diện Tiếng Việt mặc định và trình tự tạo bài tập Studio tích hợp.
 
-[Tải cho Windows (v1.1.1)](https://github.com/trchicuong/vaim/releases/latest/download/Vaim-Setup.exe) | [Điểm mới ở v1.1.1](#điểm-mới-ở-v111) | [Discord cộng đồng](https://discord.gg/DGK4tCvVWy) | [Tự tạo bài tập](#tự-tạo-bài-tập) | [Chạy từ mã nguồn](#chạy-từ-mã-nguồn) | [Tài liệu kỹ thuật](docs/SOURCE_CODE_ANALYSIS.md)
+[Tải cho Windows (v1.1.2)](https://github.com/trchicuong/vaim/releases/latest/download/Vaim-Setup.exe) | [Điểm mới ở v1.1.2](#điểm-mới-ở-v112) | [Discord cộng đồng](https://discord.gg/DGK4tCvVWy) | [Tự tạo bài tập](#tự-tạo-bài-tập) | [Chạy từ mã nguồn](#chạy-từ-mã-nguồn) | [Tài liệu kỹ thuật](docs/SOURCE_CODE_ANALYSIS.md)
 
 ![Luyện tập đối đầu bot trên Sunset với RGX Vandal](docs/images/hero-sunset.png)
 
 ---
 
-## Điểm mới ở v1.1.1
+## Điểm mới ở v1.1.2
+
+- **Khắc phục triệt để lỗi cập nhật trong ứng dụng (`Failed to uninstall old application files... : 2`):** Vá bộ cài NSIS để tự động dọn thư mục cài cũ kèm cơ chế thử lại khi bị khóa tệp hoặc khi cài trên ổ đĩa khác `C:\` (như `D:\`, `E:\`), đóng sạch HTTP server và cửa sổ Electron trước khi thoát, đồng thời bổ sung script `build:pack` tạo gói **Delta Patch** (`Vaim-manifest.json`, `Vaim-pack-*.bin`) để các bản cập nhật sau chỉ tải phần tệp thay đổi.
+- **Bộ 4 skin mới (16 biến thể) kèm hiệu ứng và âm thanh riêng:** Bổ sung **Ayakashi Phantom** (4 màu kèm hoạt ảnh finisher và kill banner), **Kogitsune** (5 biến thể gồm bản Red Lv1 không VFX), **Prime Karambit** (Level 1 / Level 2) và **Reaver Karambit** (5 biến thể gồm Level 1), cùng bản dịch Tiếng Việt đầy đủ trong Collection và Cài đặt.
 
 - **Tạm dừng / tiếp tục nhanh bằng `Esc` và phím tắt `Equip last used item`:** Cho phép bấm `Esc` để tạm dừng và tiếp tục vòng đấu (kèm gợi ý nhấp chuột khóa con trỏ khi chưa có pointer lock), bổ sung phím tắt chuyển nhanh về vũ khí vừa cầm trước đó trong _Cài đặt > Điều khiển_.
 - **Chuẩn hóa luật đấu đơn Iso Ult (`Kill Contract`):** Giữ thẻ bài tập **ISO ULT — Kill Contract**, tự động vô hiệu hóa kỹ năng/mua kỹ năng đặc vụ (kèm thông báo HUD) và cân chỉnh độ khó phản xạ bot đúng chuẩn đấu đơn.
@@ -59,7 +62,7 @@ Chọn một trong 12 bản đồ có sẵn hoặc tự dựng khu tập từ đ
 ## Đặc vụ, Skin và Ngắm bắn
 
 - Nhấn **N** trong lúc tập để đổi nhanh 6 đặc vụ: **Jett** (Tailwind, Updraft, Cloudburst, Blade Storm), **Neon** (High Gear, Slide), **Chamber** (Headhunter, Tour de Force), **Reyna** (Devour, Dismiss), **Iso** (Double Tap) và **Raze** (Blast Pack, Showstopper).
-- Chọn skin vũ khí và cận chiến trong mục **Collection** (`Ghost`, `Sheriff`, `Vandal`, `Phantom`, `Guardian`, `Operator`, `Melee` gồm các bộ Champions, Kuronami, Primordium, RGX, Gaia, Oni, Mystbloom, Evori Dreamwings, Prime, Singularity, Prelude to Chaos, VCT 2025/2026 và nhiều cận chiến) kèm hiệu ứng kiểm tra vũ khí, âm thanh bắn và hiệu ứng hạ gục.
+- Chọn skin vũ khí và cận chiến trong mục **Collection** (`Ghost`, `Sheriff`, `Vandal`, `Phantom`, `Guardian`, `Operator`, `Melee` gồm các bộ Champions, Kuronami, Primordium, RGX, Gaia, Oni, Mystbloom, Ayakashi, Evori Dreamwings, Prime, Reaver, Kogitsune, Singularity, Prelude to Chaos, VCT 2025/2026 và nhiều cận chiến) kèm hiệu ứng kiểm tra vũ khí, âm thanh bắn và hiệu ứng hạ gục.
 - Hỗ trợ vũ khí **Warden**, **Bandit**, hoạt ảnh ADS trên súng trường/SMG/súng nặng và ống ngắm Sniper cho Marshal, Outlaw, Operator.
 
 | Ngắm ADS                                                                             | Ống ngắm Sniper                                                                    |
@@ -80,7 +83,7 @@ Chọn một trong 12 bản đồ có sẵn hoặc tự dựng khu tập từ đ
 
 ## Tiếng Việt mặc định và Cấu hình VALORANT
 
-- **Giao diện Tiếng Việt mặc định:** Đặt Tiếng Việt làm ngôn ngữ khởi đầu và ưu tiên ở vị trí đầu tiên trong _Cài đặt > Ngôn ngữ_ (hỗ trợ Tiếng Việt, English, 한국어, 日本語, 中文 với hơn 4.460 chuỗi đã Việt hóa).
+- **Giao diện Tiếng Việt mặc định:** Đặt Tiếng Việt làm ngôn ngữ khởi đầu và ưu tiên ở vị trí đầu tiên trong _Cài đặt > Ngôn ngữ_ (hỗ trợ Tiếng Việt, English, 한국어, 日本語, 中文 với hơn 4.500 chuỗi đã Việt hóa).
 - **Nhập cài đặt từ VALORANT:** Đọc trực tiếp file cấu hình để nhập độ nhạy (hipfire, ADS, Scope), tâm ngắm (crosshair), phím tắt và VSync, có xem trước, sao lưu và Hoàn tác.
 - **Sens tools:** Tính eDPI, cm/360 và quy đổi độ nhạy từ CS2, Apex Legends, Overwatch 2, Call of Duty, Destiny 2.
 - **Tùy chỉnh hiển thị:** Giới hạn FPS theo màn hình, Không giới hạn hoặc 30–1000 FPS; chuyển đổi Toàn màn hình / Cửa sổ bằng `F11` (phím `Esc` không làm thoát toàn màn hình).
@@ -115,6 +118,7 @@ npm start
 | `npm run check`                         | `app/`       | Kiểm tra tính hợp lệ của toàn bộ 119 file trong `scenarios/`.                          |
 | `npm run verify`                        | `app/`       | Kiểm tra cú pháp, unit test, chuỗi neo Worker và cấu hình thương hiệu/offline Vaim.    |
 | `npm run build`                         | `app/`       | Đóng gói bản Portable (`Vaim.exe`) và trình cài đặt (`Vaim-Setup.exe`).                |
+| `npm run build:pack`                    | `app/`       | Tạo `Vaim-manifest.json` và `Vaim-pack-*.bin` cho cơ chế cập nhật Delta Patch.         |
 | `node scripts/test-release-updates.cjs` | Gốc repo     | Chạy 13 unit test cho module tự động cập nhật.                                         |
 | `node scripts/test-valorant-import.cjs` | Gốc repo     | Chạy 6 unit test cho bộ đọc cấu hình VALORANT.                                         |
 

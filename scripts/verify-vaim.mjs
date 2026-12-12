@@ -209,6 +209,54 @@ const updaterJs = readUtf8("app/release-updates.js");
 if (!updaterJs.includes(VAIM.repo) || !updaterJs.includes(VAIM.installerName) || updaterJs.includes("unkwsr/open-aim")) {
   fail("BRAND", `app/release-updates.js must target ${VAIM.repo} and ${VAIM.installerName}`);
 }
+if (!updaterJs.includes("hooks.closeServer") || !updaterJs.includes("app.exit(0)")) {
+  fail("UPDATER", "app/release-updates.js must close server/window and fallback-exit cleanly on update");
+}
+
+const updaterUiJs = readUtf8("app/release-updates-ui.js");
+if (/open-aim|openVaim/i.test(updaterUiJs)) {
+  fail("BRAND", "app/release-updates-ui.js must not reference open-aim or openVaim");
+}
+
+const nsisScript = readUtf8("app/build/installer.nsh");
+for (const macro of ["!macro customRemoveFiles", "!macro customUnInstallCheck", "!macro customUnInstallCheckCurrentUser"]) {
+  if (!nsisScript.includes(macro)) {
+    fail("UPDATER", `app/build/installer.nsh missing ${macro}`);
+  }
+}
+if (nsisScript.includes("un.atomicRMDir")) {
+  fail("UPDATER", "app/build/installer.nsh must not invoke un.atomicRMDir");
+}
+
+if (!mainJs.includes("closeHttpServer") || !mainJs.includes("{ closeServer: closeHttpServer }")) {
+  fail("UPDATER", "app/main.js must wire closeHttpServer into release-updates.register");
+}
+
+if (!fs.existsSync(path.join(ROOT, "scripts/build-update-pack.mjs"))) {
+  fail("UPDATER", "Missing scripts/build-update-pack.mjs");
+} else {
+  const buildPackJs = readUtf8("scripts/build-update-pack.mjs");
+  if (!buildPackJs.includes("VAIM.repo") && !buildPackJs.includes(VAIM.repo)) {
+    fail("UPDATER", "scripts/build-update-pack.mjs must target Vaim repo");
+  }
+  if (!buildPackJs.includes("-manifest.json") || !buildPackJs.includes("-pack-") || buildPackJs.includes("unkwsr/open-aim") || /openVaim/i.test(buildPackJs)) {
+    fail("UPDATER", "scripts/build-update-pack.mjs has unbranded or invalid pack/manifest references");
+  }
+}
+
+for (const protectedFile of [
+  "app/build/installer.nsh",
+  "app/release-updates.js",
+  "app/release-updates-ui.js",
+  "app/patch-update.js",
+  "app/patch-apply.cjs",
+  "scripts/build-update-pack.mjs",
+  "scripts/test-release-updates.cjs",
+]) {
+  if (!CONFIG.protectedPaths.includes(protectedFile)) {
+    fail("CONFIG", `scripts/upstream-sync.config.json protectedPaths must include ${protectedFile}`);
+  }
+}
 
 if (fs.existsSync(path.join(ROOT, "app/patch-update.js"))) {
   const patchUpdate = readUtf8("app/patch-update.js");

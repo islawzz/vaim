@@ -62,6 +62,7 @@ function transformPackageJson(unix) {
   pkg.description = "Vaim — VALORANT aim trainer with real maps, recoil and movement accuracy";
 
   pkg.scripts = pkg.scripts || {};
+  pkg.scripts["build:pack"] = "node ../scripts/build-update-pack.mjs";
   pkg.scripts.verify = "node ../scripts/verify-vaim.mjs";
   pkg.scripts.overlay = "node ../scripts/apply-vaim-overlay.mjs";
   pkg.scripts["sync:check"] = "node ../scripts/sync-upstream.mjs --check";
@@ -176,6 +177,27 @@ function transformMainJs(unix) {
   out = out.replace(
     /(const LANG_HEAD = `[^`]*?localStorage\.getItem\("aim-ui-lang"\)\s*\|\|\s*")[a-z-]+(")/,
     `$1${VAIM.defaultLang}$2`
+  );
+
+  if (!out.includes("function closeHttpServer()")) {
+    out = out.replace(
+      /let mainWindow = null;/,
+      `let mainWindow = null;\nlet httpServer = null;\n\nfunction closeHttpServer() {\n  if (!httpServer) return;\n  const srv = httpServer;\n  httpServer = null;\n  try {\n    srv.close();\n    srv.closeAllConnections?.();\n  } catch {}\n}`
+    );
+  }
+  out = out.replace(
+    /(\n\s*)await startServer\(\);/,
+    "$1httpServer = await startServer();"
+  );
+  if (!out.includes('app.once("will-quit", closeHttpServer);')) {
+    out = out.replace(
+      /(mainWindow = createWindow\(ORIGIN \+ START_PATH\);\n)/,
+      '$1  app.once("will-quit", closeHttpServer);\n'
+    );
+  }
+  out = out.replace(
+    /require\("\.\/release-updates"\)\.register\(\(\)\s*=>\s*mainWindow\);/,
+    'require("./release-updates").register(() => mainWindow, { closeServer: closeHttpServer });'
   );
 
   return out;
@@ -349,7 +371,9 @@ updateTextFile("app/preload.js", transformPreloadJs);
 updateTextFile("app/backups.js", transformBackupsJs);
 updateTextFile("app/lobby-bar.js", transformLobbyBarJs);
 updateTextFile("app/release-updates.js", transformReleaseUpdatesJs);
-updateTextFile("app/release-updates-ui.js", replaceBrandTokens);
+updateTextFile("app/release-updates-ui.js", (u) =>
+  replaceBrandTokens(u).replace(/official open-aim GitHub repository/g, `official ${VAIM.name} GitHub repository`)
+);
 updateTextFile("app/patch-update.js", transformPatchUpdateJs);
 updateTextFile("app/patch-apply.cjs", transformPatchApplyCjs);
 updateTextFile("scripts/test-release-updates.cjs", transformTestReleaseUpdates);

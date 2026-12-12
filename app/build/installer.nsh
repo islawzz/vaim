@@ -13,6 +13,128 @@
       ${EndIf}
     FunctionEnd
   !macroend
+
+  ; Recovers from NSIS error code 2 ("Failed to uninstall old application files")
+  ; when upgrading from older installers (v1.0.0 - v1.1.1) whose atomic dir
+  ; rename fails on cross-volume installs (D:\ -> C:\Temp) or brief file locks.
+  !macro AimRecoverFailedUninstall ROOT_KEY REG_ROOT
+    ${If} ${Errors}
+      ClearErrors
+      DetailPrint `Uninstall was not successful. Not able to launch uninstaller!`
+      Return
+    ${EndIf}
+
+    ${If} $R0 == 0
+      Return
+    ${EndIf}
+
+    Push $R1
+    Push $R2
+    Push $R3
+    Push $R4
+
+    StrCpy $R1 ""
+    !insertmacro readReg $R1 ${ROOT_KEY} "${INSTALL_REGISTRY_KEY}" InstallLocation
+    ${If} $R1 == ""
+      StrCpy $R2 ""
+      !insertmacro readReg $R2 ${ROOT_KEY} "${UNINSTALL_REGISTRY_KEY}" UninstallString
+      ${If} $R2 == ""
+        !ifdef UNINSTALL_REGISTRY_KEY_2
+          !insertmacro readReg $R2 ${ROOT_KEY} "${UNINSTALL_REGISTRY_KEY_2}" UninstallString
+        !endif
+      ${EndIf}
+      ${If} $R2 != ""
+        !insertmacro GetInQuotes $R2 "$R2"
+        ${If} $R2 != ""
+          Push $R2
+          Call GetFileParent
+          Pop $R1
+        ${EndIf}
+      ${EndIf}
+    ${EndIf}
+
+    ; Safety check: never touch drive roots (e.g. "C:\") or folders without Vaim files.
+    StrLen $R2 "$R1"
+    StrCpy $R4 "0"
+    ${If} $R2 > 3
+      ${If} ${FileExists} "$R1\${APP_EXECUTABLE_FILENAME}"
+      ${OrIf} ${FileExists} "$R1\resources\app.asar"
+      ${OrIf} ${FileExists} "$R1\${UNINSTALL_FILENAME}"
+        StrCpy $R4 "1"
+      ${EndIf}
+    ${EndIf}
+
+    ${If} $R4 == "1"
+      DetailPrint `Recovering from uninstaller error $R0 in "$R1"...`
+      SetOutPath $TEMP
+      StrCpy $R3 0
+      ${Do}
+        ${If} $R3 == 0
+        ${OrIf} $R3 == 3
+        ${OrIf} $R3 == 7
+          nsExec::Exec `"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -Command "Get-CimInstance -ClassName Win32_Process | ? { $$_.Path -and $$_.Path.StartsWith('$R1', 'CurrentCultureIgnoreCase') } | % { Stop-Process -Id $$_.ProcessId -Force -ErrorAction SilentlyContinue }"`
+          Pop $R2
+          ${If} $R2 != 0
+            nsExec::Exec `"$SYSDIR\cmd.exe" /C taskkill /F /IM "${APP_EXECUTABLE_FILENAME}"`
+            Pop $R2
+          ${EndIf}
+          Sleep 400
+        ${EndIf}
+
+        ClearErrors
+        RMDir /r "$R1"
+
+        ${IfNot} ${FileExists} "$R1\${APP_EXECUTABLE_FILENAME}"
+        ${AndIfNot} ${FileExists} "$R1\resources\app.asar"
+          ${ExitDo}
+        ${EndIf}
+
+        IntOp $R3 $R3 + 1
+        ${If} $R3 >= 15
+          ${ExitDo}
+        ${EndIf}
+        Sleep 500
+      ${Loop}
+    ${EndIf}
+
+    ${If} $R1 == ""
+    ${OrIf} $R4 == "0"
+    ${OrIfNot} ${FileExists} "$R1\${APP_EXECUTABLE_FILENAME}"
+      ${If} $R1 == ""
+      ${OrIf} $R4 == "0"
+      ${OrIfNot} ${FileExists} "$R1\resources\app.asar"
+        DeleteRegKey ${REG_ROOT} "${UNINSTALL_REGISTRY_KEY}"
+        !ifdef UNINSTALL_REGISTRY_KEY_2
+          DeleteRegKey ${REG_ROOT} "${UNINSTALL_REGISTRY_KEY_2}"
+        !endif
+        DeleteRegKey ${REG_ROOT} "${INSTALL_REGISTRY_KEY}"
+        ClearErrors
+        Pop $R4
+        Pop $R3
+        Pop $R2
+        Pop $R1
+        Return
+      ${EndIf}
+    ${EndIf}
+
+    Pop $R4
+    Pop $R3
+    Pop $R2
+    Pop $R1
+
+    MessageBox MB_OK|MB_ICONEXCLAMATION "$(uninstallFailed): $R0"
+    DetailPrint `Uninstall was not successful. Uninstaller error code: $R0.`
+    SetErrorLevel 2
+    Quit
+  !macroend
+
+  !macro customUnInstallCheck
+    !insertmacro AimRecoverFailedUninstall SHELL_CONTEXT SHELL_CONTEXT
+  !macroend
+
+  !macro customUnInstallCheckCurrentUser
+    !insertmacro AimRecoverFailedUninstall HKEY_CURRENT_USER HKCU
+  !macroend
 !endif
 
 ; Replaces the uninstall welcome page, before any files are removed.
@@ -57,6 +179,55 @@
   Function un.AimDataPageLeave
     ${NSD_GetState} $aimDeleteRadio $aimRemoveData
   FunctionEnd
+  !macroend
+
+  !macro customRemoveFiles
+    ; Replace electron-builder's default atomic directory rename: moving files
+    ; to $PLUGINSDIR fails across drives (D:\Vaim -> C:\Temp) and lacks retry.
+    SetOutPath $TEMP
+    Push $R9
+    Push $R8
+    StrCpy $R9 0
+    ${Do}
+      ClearErrors
+      RMDir /r "$INSTDIR"
+
+      ${IfNot} ${FileExists} "$INSTDIR\${APP_EXECUTABLE_FILENAME}"
+      ${AndIfNot} ${FileExists} "$INSTDIR\resources\app.asar"
+        ${ExitDo}
+      ${EndIf}
+
+      IntOp $R9 $R9 + 1
+      ${If} $R9 >= 15
+        ${ExitDo}
+      ${EndIf}
+
+      ${If} $R9 == 3
+      ${OrIf} $R9 == 7
+        nsExec::Exec `"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -Command "Get-CimInstance -ClassName Win32_Process | ? { $$_.Path -and $$_.Path.StartsWith('$INSTDIR', 'CurrentCultureIgnoreCase') } | % { Stop-Process -Id $$_.ProcessId -Force -ErrorAction SilentlyContinue }"`
+        Pop $R8
+        ${If} $R8 != 0
+          nsExec::Exec `"$SYSDIR\cmd.exe" /C taskkill /F /IM "${APP_EXECUTABLE_FILENAME}"`
+          Pop $R8
+        ${EndIf}
+      ${EndIf}
+
+      Sleep 500
+    ${Loop}
+
+    ${If} ${FileExists} "$INSTDIR\${APP_EXECUTABLE_FILENAME}"
+    ${OrIf} ${FileExists} "$INSTDIR\resources\app.asar"
+      Pop $R8
+      Pop $R9
+      ${IfNot} ${isUpdated}
+        RMDir /r /REBOOTOK "$INSTDIR"
+      ${Else}
+        Abort `Core files in "$INSTDIR" are still locked.`
+      ${EndIf}
+    ${Else}
+      Pop $R8
+      Pop $R9
+    ${EndIf}
   !macroend
 
   !macro customUnInstall

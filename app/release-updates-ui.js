@@ -66,7 +66,7 @@
     const busy = ["downloading", "installing", "checking", "checking-files"].includes(state.status);
     panel.querySelector("[data-version]").textContent = `Installed version: ${state.currentVersion}${state.release ? ` · Available: ${state.release.version}` : ""}`;
     panel.querySelector("[data-description]").textContent = state.supported
-      ? "Updates come from published releases on the official open-aim GitHub repository. Installing closes the app and opens the new version."
+      ? "Updates come from published releases on the official Vaim GitHub repository. Installing closes the app and opens the new version."
       : "Portable and development builds can check for updates here. Download their replacement from the official releases page. In-app installation is available in the installed Windows app.";
     const notes = panel.querySelector("[data-notes]");
     const body = state.release && state.release.notes;
