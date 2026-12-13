@@ -1,6 +1,6 @@
 # Tài Liệu Kiến Trúc và Phân Tích Kỹ Thuật Mã Nguồn Vaim
 
-- **Phiên bản baseline:** Vaim `v1.1.2`
+- **Phiên bản baseline:** Vaim `v1.1.3`
 - **Repository mục tiêu:** `trchicuong/vaim` (`AppId`: `vn.trchicuong.vaim`)
 - **Nguồn gốc kỹ thuật:** Kế thừa và phát triển từ mã nguồn mở [unkwsr/open-aim](https://github.com/unkwsr/open-aim) (MIT License) cùng nền tảng web lõi và ý tưởng ban đầu từ [ishoutu.cn/aim](https://ishoutu.cn/aim).
 - **Mục đích:** Tài liệu đặc tả kiến trúc kỹ thuật chuẩn dành cho lập trình viên bảo trì, kiểm thử, sửa lỗi và phát triển mở rộng hệ thống Vaim (Desktop Offline, Web Static và Community Workshop).
@@ -306,7 +306,7 @@ Hệ thống dịch runtime không xâm lấn chuỗi gốc tiếng Anh trong m�
 
 | Bộ từ điển (`app/i18n/`) | Số key hiện có | Vai trò                                                                                 |
 | ------------------------ | -------------: | --------------------------------------------------------------------------------------- |
-| `vi.json`                |          4.504 | Ngôn ngữ mặc định (đứng đầu danh sách chọn), phủ 100% các key đối chiếu với `ko/ja/zh`. |
+| `vi.json`                |          4.535 | Ngôn ngữ mặc định (đứng đầu danh sách chọn), phủ 100% các key đối chiếu với `ko/ja/zh`. |
 | `ko.json`                |          4.359 | Ngôn ngữ Hàn Quốc.                                                                      |
 | `ja.json`                |          4.286 | Ngôn ngữ Nhật Bản.                                                                      |
 | `zh.json`                |          4.358 | Ngôn ngữ Trung Quốc (Giản thể).                                                         |

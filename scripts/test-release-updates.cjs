@@ -191,3 +191,10 @@ test('optional delta manifest parsing and patch planning/range grouping', () => 
   assert.equal(ranges[0].start, 0);
   assert.equal(ranges[0].end, 120);
 });
+test('patch-apply can be required by main.js without running and recovers cleanly when idle', t => {
+  const f = fixture(t);
+  const patchApply = require('../app/patch-apply.cjs');
+  assert.equal(patchApply.STAGING, '.vaim-update');
+  assert.equal(patchApply.hasPendingPatch(f.target), false);
+  assert.equal(patchApply.recoverInterruptedPatch(f.target, f.data), true);
+});

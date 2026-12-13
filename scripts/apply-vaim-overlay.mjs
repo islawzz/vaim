@@ -163,7 +163,8 @@ function transformMainJs(unix) {
     try {
       const codes = JSON.parse(arrText);
       if (Array.isArray(codes)) {
-        const ordered = [VAIM.defaultLang, ...codes.filter((c) => c !== VAIM.defaultLang)];
+        const supported = codes.filter((c) => c === "en" || fs.existsSync(path.join(ROOT, "app", "i18n", `${c}.json`)));
+        const ordered = [VAIM.defaultLang, ...supported.filter((c) => c !== VAIM.defaultLang)];
         return `const LANG_CODES = ${JSON.stringify(ordered).replace(/,/g, ", ")};`;
       }
     } catch {}

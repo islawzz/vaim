@@ -2,13 +2,16 @@
 
 > Ứng dụng luyện tập ngắm bắn VALORANT offline trên bản đồ thực với độ giật súng và độ chính xác di chuyển thực tế, giao diện Tiếng Việt mặc định và trình tự tạo bài tập Studio tích hợp.
 
-[Tải cho Windows (v1.1.2)](https://github.com/trchicuong/vaim/releases/latest/download/Vaim-Setup.exe) | [Điểm mới ở v1.1.2](#điểm-mới-ở-v112) | [Discord cộng đồng](https://discord.gg/DGK4tCvVWy) | [Tự tạo bài tập](#tự-tạo-bài-tập) | [Chạy từ mã nguồn](#chạy-từ-mã-nguồn) | [Tài liệu kỹ thuật](docs/SOURCE_CODE_ANALYSIS.md)
+[Tải cho Windows (v1.1.3)](https://github.com/trchicuong/vaim/releases/latest/download/Vaim-Setup.exe) | [Điểm mới ở v1.1.3](#điểm-mới-ở-v113) | [Discord cộng đồng](https://discord.gg/DGK4tCvVWy) | [Tự tạo bài tập](#tự-tạo-bài-tập) | [Chạy từ mã nguồn](#chạy-từ-mã-nguồn) | [Tài liệu kỹ thuật](docs/SOURCE_CODE_ANALYSIS.md)
 
 ![Luyện tập đối đầu bot trên Sunset với RGX Vandal](docs/images/hero-sunset.png)
 
 ---
 
-## Điểm mới ở v1.1.2
+## Điểm mới ở v1.1.3
+
+- **Đổi skin ngay trong trận & Tự động tập lại khi bị bot hạ:** Bổ sung nút **Đổi skin** ngay trong menu tạm dừng (`Esc`) để thay skin vũ khí/cận chiến tức thì không cần chơi lại vòng; thêm tùy chọn **Tự động tập lại khi bị bot hạ** trong _Cài đặt > Chung > Luyện tập_.
+- **Thêm 4 dòng skin mới, cải thiện hoạt ảnh nạp đạn Vandal & mở rộng sao lưu:** Bổ sung **Aemondir Vandal** (4 màu kèm finisher), **Holo Meridian** (4 màu, Level 1 & Level 2 VFX), **Black Market Vandal** và cận chiến **Holoflare**; nâng cấp hoạt ảnh thay băng đạn Vandal; mở rộng tự sao lưu thêm lượt chạy/bot Studio và cài đặt shell cùng cơ chế tự phục hồi khi bản cập nhật nhanh bị gián đoạn.
 
 - **Khắc phục triệt để lỗi cập nhật trong ứng dụng (`Failed to uninstall old application files... : 2`):** Vá bộ cài NSIS để tự động dọn thư mục cài cũ kèm cơ chế thử lại khi bị khóa tệp hoặc khi cài trên ổ đĩa khác `C:\` (như `D:\`, `E:\`), đóng sạch HTTP server và cửa sổ Electron trước khi thoát, đồng thời bổ sung script `build:pack` tạo gói **Delta Patch** (`Vaim-manifest.json`, `Vaim-pack-*.bin`) để các bản cập nhật sau chỉ tải phần tệp thay đổi.
 - **Bộ 4 skin mới (16 biến thể) kèm hiệu ứng và âm thanh riêng:** Bổ sung **Ayakashi Phantom** (4 màu kèm hoạt ảnh finisher và kill banner), **Kogitsune** (5 biến thể gồm bản Red Lv1 không VFX), **Prime Karambit** (Level 1 / Level 2) và **Reaver Karambit** (5 biến thể gồm Level 1), cùng bản dịch Tiếng Việt đầy đủ trong Collection và Cài đặt.
@@ -62,7 +65,7 @@ Chọn một trong 12 bản đồ có sẵn hoặc tự dựng khu tập từ đ
 ## Đặc vụ, Skin và Ngắm bắn
 
 - Nhấn **N** trong lúc tập để đổi nhanh 6 đặc vụ: **Jett** (Tailwind, Updraft, Cloudburst, Blade Storm), **Neon** (High Gear, Slide), **Chamber** (Headhunter, Tour de Force), **Reyna** (Devour, Dismiss), **Iso** (Double Tap) và **Raze** (Blast Pack, Showstopper).
-- Chọn skin vũ khí và cận chiến trong mục **Collection** (`Ghost`, `Sheriff`, `Vandal`, `Phantom`, `Guardian`, `Operator`, `Melee` gồm các bộ Champions, Kuronami, Primordium, RGX, Gaia, Oni, Mystbloom, Ayakashi, Evori Dreamwings, Prime, Reaver, Kogitsune, Singularity, Prelude to Chaos, VCT 2025/2026 và nhiều cận chiến) kèm hiệu ứng kiểm tra vũ khí, âm thanh bắn và hiệu ứng hạ gục.
+- Chọn skin vũ khí và cận chiến trong mục **Collection** (`Ghost`, `Sheriff`, `Vandal`, `Phantom`, `Guardian`, `Operator`, `Melee` gồm các bộ Champions, Kuronami, Primordium, RGX, Gaia, Oni, Mystbloom, Ayakashi, Aemondir, Holo Meridian, Black Market, Evori Dreamwings, Prime, Reaver, Kogitsune, Holoflare, Singularity, Prelude to Chaos, VCT 2025/2026 và nhiều cận chiến) kèm hiệu ứng kiểm tra vũ khí, âm thanh bắn và hiệu ứng hạ gục.
 - Hỗ trợ vũ khí **Warden**, **Bandit**, hoạt ảnh ADS trên súng trường/SMG/súng nặng và ống ngắm Sniper cho Marshal, Outlaw, Operator.
 
 | Ngắm ADS                                                                             | Ống ngắm Sniper                                                                    |
@@ -83,7 +86,7 @@ Chọn một trong 12 bản đồ có sẵn hoặc tự dựng khu tập từ đ
 
 ## Tiếng Việt mặc định và Cấu hình VALORANT
 
-- **Giao diện Tiếng Việt mặc định:** Đặt Tiếng Việt làm ngôn ngữ khởi đầu và ưu tiên ở vị trí đầu tiên trong _Cài đặt > Ngôn ngữ_ (hỗ trợ Tiếng Việt, English, 한국어, 日本語, 中文 với hơn 4.500 chuỗi đã Việt hóa).
+- **Giao diện Tiếng Việt mặc định:** Đặt Tiếng Việt làm ngôn ngữ khởi đầu và ưu tiên ở vị trí đầu tiên trong _Cài đặt > Ngôn ngữ_ (hỗ trợ Tiếng Việt, English, 한국어, 日本語, 中文 với hơn 4.530 chuỗi đã Việt hóa).
 - **Nhập cài đặt từ VALORANT:** Đọc trực tiếp file cấu hình để nhập độ nhạy (hipfire, ADS, Scope), tâm ngắm (crosshair), phím tắt và VSync, có xem trước, sao lưu và Hoàn tác.
 - **Sens tools:** Tính eDPI, cm/360 và quy đổi độ nhạy từ CS2, Apex Legends, Overwatch 2, Call of Duty, Destiny 2.
 - **Tùy chỉnh hiển thị:** Giới hạn FPS theo màn hình, Không giới hạn hoặc 30–1000 FPS; chuyển đổi Toàn màn hình / Cửa sổ bằng `F11` (phím `Esc` không làm thoát toàn màn hình).

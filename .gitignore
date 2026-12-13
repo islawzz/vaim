@@ -5,8 +5,7 @@
 # Installed packages and build output
 node_modules/
 /app/dist/
-/landing/node_modules/
-/landing/dist/
+/landing/
 
 # Python
 __pycache__/

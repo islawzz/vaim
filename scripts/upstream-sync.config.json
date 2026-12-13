@@ -33,6 +33,7 @@
     "app/release-updates-ui.js",
     "app/patch-update.js",
     "app/patch-apply.cjs",
+    "app/update-release-source.cjs",
     "app/brand-name.js",
     "app/language.js",
     "app/i18n/vi.json",

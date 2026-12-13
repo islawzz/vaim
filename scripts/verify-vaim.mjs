@@ -250,6 +250,7 @@ for (const protectedFile of [
   "app/release-updates-ui.js",
   "app/patch-update.js",
   "app/patch-apply.cjs",
+  "app/update-release-source.cjs",
   "scripts/build-update-pack.mjs",
   "scripts/test-release-updates.cjs",
 ]) {
@@ -269,6 +270,9 @@ if (fs.existsSync(path.join(ROOT, "app/patch-apply.cjs"))) {
   const patchApply = readUtf8("app/patch-apply.cjs");
   if (patchApply.includes("openVaim.exe") || patchApply.includes("AimTrainer.exe")) {
     fail("BRAND", "app/patch-apply.cjs must use Vaim.exe / vaim.exe");
+  }
+  if (!patchApply.includes("recoverInterruptedPatch") || !patchApply.includes("require.main === module")) {
+    fail("UPDATER", "app/patch-apply.cjs must export recoverInterruptedPatch and guard CLI execution");
   }
 }
 
